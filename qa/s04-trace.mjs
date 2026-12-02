@@ -1,0 +1,21 @@
+// Soma duracao de eventos de trace (Paint, RasterTask, Layerize, Commit, UpdateLayer...) durante a rolagem da s04. DIST, SEC, W, H via env.
+import { createRequire } from "node:module";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+const { chromium } = createRequire(import.meta.url)("D:/Projetos ClaudeCode/PIXEL-RAIN/brand-system-pixel-rain/node_modules/playwright");
+const url = pathToFileURL(path.resolve(process.env.DIST || "dist", "index.html")).href;
+const W = +(process.env.W || 390), H = +(process.env.H || 844), SEC = process.env.SEC || "s04";
+const b = await chromium.launch({ channel: "chrome" });
+const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2, hasTouch: W < 700, isMobile: W < 700 });
+await p.goto(url); if (process.env.CSS) await p.addStyleTag({ content: process.env.CSS }); await p.waitForTimeout(800);
+const c = await p.context().newCDPSession(p);
+await c.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+const ev = [];
+c.on("Tracing.dataCollected", d => ev.push(...d.value));
+await c.send("Tracing.start", { categories: "devtools.timeline,disabled-by-default-devtools.timeline,cc,gpu", transferMode: "ReportEvents" });
+await p.evaluate(async SEC => { const s = document.getElementById(SEC); const a = s.offsetTop - innerHeight, z = s.offsetTop + s.offsetHeight; await new Promise(res => { let y = a; (function t() { y += 14; scrollTo(0, y); y < z ? requestAnimationFrame(t) : res(); })(); }); }, SEC);
+const done = new Promise(r => c.once("Tracing.tracingComplete", r)); await c.send("Tracing.end"); await done;
+const sum = {}; for (const e of ev) if (e.ph === "X" && e.dur) sum[e.name] = (sum[e.name] || 0) + e.dur / 1000;
+const keys = ["UpdateLayoutTree", "Layout", "Paint", "PrePaint", "Layerize", "Commit", "RasterTask", "ImageDecodeTask", "UpdateLayer", "CompositeLayers"];
+console.log(process.env.DIST, SEC, W + "x" + H, JSON.stringify(Object.fromEntries(keys.map(k => [k, Math.round(sum[k] || 0)]))));
+await b.close();

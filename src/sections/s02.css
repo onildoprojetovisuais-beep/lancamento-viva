@@ -1,0 +1,44 @@
+/* s02 — limpo: cabeçalho enxuto, duas listas editoriais com hairlines, fecho em uma cor */
+#s02 .s02-head { display: grid; gap: var(--sp-4); margin-bottom: var(--sp-7); }
+#s02 .s02-numwrap { padding-top: var(--sp-3); border-top: 1px solid var(--c-line); }
+#s02 .s02-num {
+  display: block; font-family: var(--font-display); font-weight: 300; line-height: 1; letter-spacing: 0;
+  font-size: var(--fs-lede); color: var(--c-ink-3); font-variant-numeric: tabular-nums;
+}
+#s02 .s02-headtxt { padding-top: 0; }
+#s02 .s02-headtxt > * + * { margin-top: var(--sp-4); }
+#s02 .s02-headtxt > .s02-intro { margin-top: var(--sp-5); }
+#s02 .s02-intro { max-width: 36rem; }
+#s02 .s02-intro > * { margin: 0; text-wrap: pretty; }
+#s02 .s02-acc { margin-top: var(--sp-3); max-width: 36rem; }
+#s02 .s02-acc .acc__btn { min-height: 48px; padding: var(--sp-2) 0; }
+#s02 .s02-acc__lbl { font-size: var(--fs-eyebrow); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--c-ink-2); }
+
+/* duas colunas editoriais */
+#s02 .s02-evo { display: grid; gap: var(--sp-7); }
+#s02 .s02-axis, #s02 .s02-base, #s02 .s02-sym, #s02 .s02-p { display: none; }
+#s02 .s02-col { min-width: 0; }
+#s02 .s02-colhead {
+  margin: 0; padding-bottom: var(--sp-4); border-bottom: 1px solid var(--c-ink);
+  font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--c-ink-2);
+}
+#s02 .s02-col--next .s02-colhead { color: var(--c-accent-text); }
+#s02 .s02-list { list-style: none; margin: 0; padding: 0; display: block; }
+#s02 .s02-list li { padding: var(--sp-4) 0; border-bottom: 1px solid var(--c-line); min-height: 0; }
+#s02 .s02-txt { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-lede); line-height: 1.25; color: var(--c-ink); text-wrap: pretty; }
+#s02 .s02-col--done .s02-txt { color: var(--c-ink-2); }
+
+/* fecho */
+#s02 .s02-close {
+  margin: var(--sp-8) 0 0; padding: 0; border: 0; max-width: 46rem;
+  font-size: var(--fs-lede); line-height: 1.4; color: var(--c-ink); text-wrap: pretty;
+}
+#s02 .s02-close::before { display: none; }
+#s02 .s02-close__b { color: inherit; }
+
+@media (min-width: 1024px) {
+  #s02 .s02-head { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--sp-6); align-items: start; margin-bottom: var(--sp-8); }
+  #s02 .s02-evo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-7); }
+  #s02 .s02-list li { padding: var(--sp-5) 0; }
+}
+@media (prefers-reduced-motion: reduce) { #s02 * { transition: none !important; animation: none !important; } }

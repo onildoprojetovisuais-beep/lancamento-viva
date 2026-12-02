@@ -1,0 +1,1812 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proposta · Lançamento VIVA 2027 | Pixel Rain Studio</title>
+<meta name="description" content="Proposta comercial da Pixel Rain Studio para o lançamento do VIVA em 2027: estratégia, campanha e experiência presencial.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f8f6f2">
+<link rel="icon" href="assets/pixel/icone-black.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/rizoma-light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");</script>
+<style>
+/* =============================================================
+   TOKENS — Proposta Pixel Rain Studio x VIVA · Lançamento 2027
+   NÃO EDITAR por seção. Cores só por var(--…), nunca hex fora daqui.
+   Caminhos de assets são relativos à raiz do dist (assets/…).
+   ============================================================= */
+@font-face { font-family: "Rizoma"; src: url("assets/fonts/rizoma-light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Rizoma"; src: url("assets/fonts/rizoma-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Rizoma"; src: url("assets/fonts/rizoma-medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+:root {
+  /* ---- Pixel Rain (claro) */
+  --pr-bg: #f8f6f2;
+  --pr-bg-alt: #f1eee6;
+  --pr-ink: #201f1b;
+  --pr-ink-2: #6f6a61;      /* 4.98:1 sobre --pr-bg, 4.63:1 sobre --pr-bg-alt */
+  --pr-ink-3: #a49e91;      /* 2.47:1 — SÓ decorativo (nunca texto corrido) */
+  --pr-line: #dedacf;
+
+  /* ---- VIVA (oficial: paleta de cores VIVA.png) */
+  --viva-campo: #EDEDED;    /* Campo Aberto */
+  --viva-motriz: #EE2629;   /* Força Motriz (vermelho) */
+  --viva-navy: #000541;     /* Ponto de Norte (azul-marinho) */
+  --viva-solo: #1A1A1A;     /* Solo Firme */
+  /* degradê oficial (amostrado de assets/viva/degrade.webp): azul-marinho -> vinho -> vermelho; laranja e branco-gelo embaixo */
+  --viva-grad-navy: #061763;
+  --viva-grad-red: #F02429;
+  --viva-grad-orange: #FC5734;
+  --viva-grad-light: #E9E8ED;
+  --viva-glow: #1D3A9E;     /* azul de luz atmosférica (navy do degradê, clareado) — só em dark, só como luz */
+  --viva-gradient: linear-gradient(135deg, var(--viva-grad-navy) 0%, var(--viva-grad-red) 100%);
+  --viva-gradient-glow: radial-gradient(60% 60% at 20% 20%, var(--viva-glow) 0%, transparent 70%),
+                        radial-gradient(55% 55% at 85% 25%, var(--viva-grad-red) 0%, transparent 70%);
+
+  /* ---- Semânticos (padrão = light/Pixel Rain). Trocam por [data-theme] */
+  --c-bg: var(--pr-bg);
+  --c-bg-alt: var(--pr-bg-alt);
+  --c-ink: var(--pr-ink);
+  --c-ink-2: var(--pr-ink-2);
+  --c-ink-3: var(--pr-ink-3);
+  --c-line: var(--pr-line);
+  --c-line-strong: var(--pr-ink);
+  --c-accent: var(--viva-motriz);   /* preenchimento, linhas, texto GRANDE (>=24px): 3.93:1 */
+  --c-accent-text: #C81E21;         /* texto pequeno em light: 5.31:1 */
+  --c-btn-bg: var(--pr-ink);
+  --c-btn-ink: var(--pr-bg);
+  --c-btn-accent: #D01F22;          /* fundo de botão vermelho; texto branco 5.38:1 */
+  --c-focus: #C81E21;
+  --c-overlay: rgba(32, 31, 27, .06);
+
+  /* ---- Tipografia (2 famílias) */
+  --font-display: "Rizoma", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", "Segoe UI", Arial, sans-serif;
+
+  --fs-eyebrow: clamp(.6875rem, .66rem + .12vw, .75rem);       /* 11–12px, caixa alta */
+  --fs-small: clamp(.8125rem, .79rem + .1vw, .875rem);          /* 13–14px */
+  --fs-body: clamp(1rem, .96rem + .18vw, 1.125rem);             /* 16–18px */
+  --fs-lede: clamp(1.1875rem, 1.05rem + .55vw, 1.5rem);         /* 19–24px */
+  --fs-h2: clamp(1.875rem, 1.2rem + 3vw, 3.75rem);              /* 30–60px */
+  --fs-h1: clamp(2.5rem, 1.4rem + 5vw, 5.25rem);                /* 40–84px */
+  --fs-display: clamp(3rem, 1.2rem + 8vw, 8rem);                /* 48–128px */
+
+  /* ---- Espaço */
+  --sp-1: .25rem;
+  --sp-2: .5rem;
+  --sp-3: .75rem;
+  --sp-4: clamp(1rem, .9rem + .5vw, 1.5rem);
+  --sp-5: clamp(1.5rem, 1.2rem + 1.4vw, 2.5rem);
+  --sp-6: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  --sp-7: clamp(3.5rem, 2.4rem + 5vw, 7rem);
+  --sp-8: clamp(5.5rem, 3.5rem + 9vw, 11rem);
+
+  --maxw: 1240px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --sec-py: clamp(80px, 4.5rem + 5vw, 136px);   /* padding vertical padrão das seções (>= header) */
+  --header-h: 60px;
+
+  --r-1: 4px;
+  --r-2: 10px;
+  --ease-out: cubic-bezier(.22, .8, .24, 1);
+  --dur-1: .25s;
+  --dur-2: .6s;
+  --dur-3: .9s;
+}
+@media (min-width: 1024px) { :root { --header-h: 68px; } }
+
+/* Tema dark = universo VIVA */
+[data-theme="dark"] {
+  --c-bg: var(--viva-navy);
+  --c-bg-alt: #060a52;
+  --c-ink: var(--viva-campo);
+  --c-ink-2: #B8BAD0;       /* 9.99:1 sobre --viva-navy */
+  --c-ink-3: #8A8FB8;       /* 6.10:1 */
+  --c-line: rgba(237, 237, 237, .18);
+  --c-line-strong: var(--viva-campo);
+  --c-accent: var(--viva-motriz);   /* 4.50:1 sobre navy */
+  --c-accent-text: #FF5A5D;         /* 6.26:1 */
+  --c-btn-bg: var(--viva-campo);
+  --c-btn-ink: var(--viva-navy);
+  --c-btn-accent: #D01F22;
+  --c-focus: #FFFFFF;
+  --c-overlay: rgba(237, 237, 237, .06);
+}
+
+/* =============================================================
+   BASE — reset, tipografia, utilitários, componentes compartilhados.
+   NÃO EDITAR por seção. Seções usam estas classes e escrevem o resto
+   em src/sections/sNN.css (seletores sob #sNN ou .sNN-*).
+   ============================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; background: var(--pr-bg); color: var(--pr-ink);
+  font-family: var(--font-body); font-size: var(--fs-body); line-height: 1.6; font-weight: 400;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dt, dd, figure, blockquote { margin: 0; padding: 0; font: inherit; }
+ul, ol { list-style: none; }
+img, svg, video, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+table { border-collapse: collapse; border-spacing: 0; }
+::selection { background: var(--viva-motriz); color: #fff; }
+:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; border-radius: 2px; }
+:focus:not(:focus-visible) { outline: none; }
+[hidden] { display: none !important; }
+
+/* ---------- Utilitários */
+.container { width: 100%; max-width: calc(var(--maxw) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.nowrap { white-space: nowrap; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+.hairline { display: block; height: 1px; border: 0; background: var(--c-line); margin: 0; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ---------- Tipografia */
+.eyebrow {
+  font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 500; line-height: 1.4;
+  text-transform: uppercase; letter-spacing: .18em; color: var(--c-ink-2); font-variant-numeric: tabular-nums;
+}
+.title {
+  font-family: var(--font-display); font-weight: 300; font-size: var(--fs-h2); line-height: 1.06;
+  letter-spacing: -.012em; color: var(--c-ink); text-wrap: balance;
+}
+.title--h1 { font-size: var(--fs-h1); line-height: 1.02; letter-spacing: -.02em; }
+.title--display { font-size: var(--fs-display); line-height: .98; letter-spacing: -.025em; }
+.title b, .title strong { font-weight: 500; }
+.lede { font-size: var(--fs-lede); line-height: 1.45; font-weight: 300; color: var(--c-ink); text-wrap: pretty; max-width: 40ch; }
+.body { font-size: var(--fs-body); line-height: 1.65; color: var(--c-ink-2); text-wrap: pretty; max-width: 62ch; }
+.body strong, .lede strong { font-weight: 600; color: var(--c-ink); }
+.sec__num {
+  font-family: var(--font-display); font-weight: 300; font-size: var(--fs-small); letter-spacing: .08em;
+  font-variant-numeric: tabular-nums; color: var(--c-ink-2); display: inline-flex; align-items: center; gap: .75em;
+}
+.sec__num::after { content: ""; width: 2.5em; height: 1px; background: currentColor; opacity: .6; }
+.num { font-family: var(--font-display); font-weight: 300; font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1; }
+
+/* ---------- Seção */
+.sec {
+  position: relative; background: var(--c-bg); color: var(--c-ink);
+  padding-block: var(--sec-py); overflow-x: clip; isolation: isolate;
+}
+.sec--alt { background: var(--c-bg-alt); }
+.sec__inner { width: 100%; max-width: calc(var(--maxw) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+
+.sec:focus { outline: none; }
+
+/* ---------- Botões */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .7em;
+  min-height: 48px; min-width: 44px; padding: .85em 1.6em; border-radius: 999px; border: 1px solid transparent;
+  font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  line-height: 1.2; text-align: center; cursor: pointer;
+  transition: transform var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+}
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--c-btn-bg); color: var(--c-btn-ink); }
+.btn--primary:hover { background: var(--c-btn-accent); color: #fff; }
+.btn--ghost { background: transparent; color: var(--c-ink); border-color: var(--c-line-strong); }
+.btn--ghost:hover { background: var(--c-ink); color: var(--c-bg); }
+.btn--onDark { background: var(--viva-campo); color: var(--viva-navy); }   /* explícito: fundo escuro fora de [data-theme=dark] */
+.btn--onDark:hover { background: var(--viva-motriz); color: #fff; }
+.btn--accent { background: var(--c-btn-accent); color: #fff; }
+.btn--accent:hover { background: var(--viva-campo); color: var(--viva-navy); }
+.btn__arrow { width: 1em; height: 1em; flex: none; transition: transform var(--dur-1) var(--ease-out); }
+.btn:hover .btn__arrow { transform: translateX(3px); }
+.btn[aria-disabled="true"] { cursor: not-allowed; opacity: .72; }
+
+/* ---------- Placeholder .ph */
+.ph {
+  position: relative; display: flex; align-items: center; justify-content: center; width: 100%;
+  aspect-ratio: var(--ph-ratio, 16 / 9); padding: var(--sp-4);
+  border: 1px dashed var(--c-ink-3); border-radius: var(--r-1); background: var(--c-overlay);
+  color: var(--c-ink-2); text-align: center; overflow: hidden;
+}
+.ph__tag {
+  font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 500; text-transform: uppercase;
+  letter-spacing: .16em; line-height: 1.5; color: var(--c-ink-2); text-wrap: balance;
+}
+
+/* ---------- Tabela de entregáveis .deliv */
+.deliv { width: 100%; font-size: var(--fs-body); color: var(--c-ink); }
+.deliv caption { text-align: left; }
+.deliv thead th {
+  padding: 0 0 var(--sp-3); text-align: left; font-size: var(--fs-eyebrow); font-weight: 500; text-transform: uppercase;
+  letter-spacing: .16em; color: var(--c-ink-2); border-bottom: 1px solid var(--c-line-strong);
+}
+.deliv thead th:last-child { text-align: right; }
+.deliv tbody th, .deliv tbody td { padding: var(--sp-3) 0; border-bottom: 1px solid var(--c-line); vertical-align: baseline; text-align: left; font-weight: 400; }
+.deliv td:last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 500; }
+@media (max-width: 639.98px) {
+  .deliv, .deliv tbody { display: block; width: 100%; }
+  .deliv thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); }
+  .deliv tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: var(--sp-4); padding: var(--sp-3) 0; border-bottom: 1px solid var(--c-line); }
+  .deliv tbody th, .deliv tbody td { display: block; padding: 0; border: 0; }
+  .deliv td:last-child {
+    text-align: center; align-self: center; white-space: nowrap; font-size: var(--fs-small);
+    padding: .2em .85em; border: 1px solid var(--c-line-strong); border-radius: 999px; line-height: 1.5;
+  }
+}
+
+/* ---------- Acordeão .acc (shared.js anima altura via grid-template-rows) */
+.acc { border-top: 1px solid var(--c-line); }
+.acc:last-child { border-bottom: 1px solid var(--c-line); }
+.acc__h { margin: 0; }
+.acc__btn {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); width: 100%;
+  min-height: 56px; padding: var(--sp-4) 0; text-align: left; color: var(--c-ink);
+}
+.acc__btn:hover { color: var(--c-ink); }
+.acc__icon { position: relative; flex: none; width: 44px; height: 44px; border: 1px solid var(--c-line-strong); border-radius: 50%; transition: background-color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out); }
+.acc__icon::before, .acc__icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; margin: -.75px 0 0 -7px; background: currentColor; transition: transform var(--dur-1) var(--ease-out); }
+.acc__icon::after { transform: rotate(90deg); }
+.acc__btn:hover .acc__icon { background: var(--c-overlay); }
+.acc__btn[aria-expanded="true"] .acc__icon::after { transform: rotate(0deg); }       /* "+" vira "−" */
+.acc__panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--dur-2) var(--ease-out), visibility 0s linear var(--dur-2); }
+.acc.is-open > .acc__panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows var(--dur-2) var(--ease-out), visibility 0s; }
+.acc__inner { min-height: 0; overflow: hidden; }
+.acc__inner > * + * { margin-top: var(--sp-4); }
+.acc__inner > :last-child { margin-bottom: var(--sp-4); }
+/* sem JS: tudo aberto e legível */
+html:not(.js) .acc__panel, html:not(.js) .acc__panel[hidden] { display: grid !important; grid-template-rows: 1fr; visibility: visible; }
+html:not(.js) .acc__icon { display: none; }
+
+/* ---------- Reveal (shared.js adiciona .is-in) */
+.js [data-reveal] { opacity: 0; transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out), clip-path var(--dur-3) var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+.js [data-reveal=""], .js [data-reveal="up"] { transform: translate3d(0, 28px, 0); }
+.js [data-reveal="left"] { transform: translate3d(-32px, 0, 0); }
+.js [data-reveal="mask"] { transform: translate3d(0, 16px, 0); clip-path: inset(0 0 100% 0); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+.js [data-reveal="mask"].is-in { clip-path: inset(-4% -4% -4% -4%); }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal], .js [data-reveal].is-in { opacity: 1; transform: none; clip-path: none; transition: none; }
+  .acc__panel, .acc.is-open > .acc__panel, .acc__icon, .acc__icon::before, .acc__icon::after { transition: none; }
+  .btn, .btn__arrow { transition: none; }
+}
+
+/* ---------- Skip link */
+.skip { position: fixed; left: var(--gutter); top: -100px; z-index: 200; padding: .8em 1.2em; background: var(--viva-campo); color: var(--viva-navy); font-weight: 600; font-size: var(--fs-small); border-radius: var(--r-1); transition: top var(--dur-1); }
+.skip:focus { top: 12px; }
+
+/* ---------- Header (fixo; data-theme muda conforme a seção sob ele) */
+.hdr {
+  position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--header-h);
+  background: var(--c-bg);
+  color: var(--c-ink); border-bottom: 1px solid var(--c-line);
+  transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+}
+@media (min-width: 1024px) and (hover: hover) { .hdr { background: color-mix(in srgb, var(--c-bg) 88%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); } }
+.hdr__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 100%; max-width: calc(var(--maxw) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.hdr__brand { display: inline-flex; align-items: center; min-height: 44px; flex: none; }
+.hdr__logo { height: clamp(16px, 1.1vw + 11px, 22px); width: auto; }
+.hdr[data-theme="dark"] .hdr__logo--black, .hdr:not([data-theme="dark"]) .hdr__logo--white { display: none; }
+.hdr__toggle { position: relative; width: 44px; height: 44px; margin-right: -10px; flex: none; }
+.hdr__toggle span { position: absolute; left: 11px; right: 11px; height: 1.5px; background: currentColor; transition: transform var(--dur-1) var(--ease-out), opacity var(--dur-1); }
+.hdr__toggle span:nth-child(1) { top: 17px; } .hdr__toggle span:nth-child(2) { top: 22px; } .hdr__toggle span:nth-child(3) { top: 27px; }
+.hdr.is-open .hdr__toggle span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+.hdr.is-open .hdr__toggle span:nth-child(2) { opacity: 0; }
+.hdr.is-open .hdr__toggle span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+.hdr__nav {
+  position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100svh - var(--header-h)); overflow-y: auto;
+  background: var(--c-bg); border-bottom: 1px solid var(--c-line);
+  padding: var(--sp-3) var(--gutter) var(--sp-5);
+  visibility: hidden; opacity: 0; transform: translate3d(0, -8px, 0);
+  transition: opacity var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out), visibility 0s linear var(--dur-1);
+}
+.hdr.is-open .hdr__nav { visibility: visible; opacity: 1; transform: none; transition: opacity var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out), visibility 0s; }
+.hdr__list { max-width: var(--maxw); margin-inline: auto; }
+.hdr__link { display: flex; align-items: baseline; gap: 1em; min-height: 48px; padding: .7em 0; border-bottom: 1px solid var(--c-line); font-size: var(--fs-body); color: var(--c-ink-2); }
+.hdr__link i { font-style: normal; font-family: var(--font-display); font-size: var(--fs-small); font-variant-numeric: tabular-nums; color: var(--c-ink-3); min-width: 1.8em; }
+.hdr__link:hover, .hdr__link[aria-current="true"] { color: var(--c-ink); }
+.hdr__link[aria-current="true"] i { color: var(--c-accent-text); }
+.hdr__progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; overflow: hidden; }
+.hdr__progress span { display: block; height: 100%; background: var(--c-accent); transform: scaleX(var(--progress, 0)); transform-origin: 0 50%; }
+@media (min-width: 1180px) {
+  .hdr__toggle { display: none; }
+  .hdr__nav { position: static; max-height: none; overflow: visible; padding: 0; background: none; border: 0; visibility: visible; opacity: 1; transform: none; transition: none; }
+  .hdr__list { display: flex; gap: clamp(14px, 1.6vw, 28px); max-width: none; }
+  .hdr__link { min-height: 44px; padding: 0; border: 0; font-size: var(--fs-eyebrow); font-weight: 500; text-transform: uppercase; letter-spacing: .12em; align-items: center; position: relative; white-space: nowrap; }
+  .hdr__link i { display: none; }
+  .hdr__link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: var(--c-accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--dur-1) var(--ease-out); }
+  .hdr__link[aria-current="true"]::after, .hdr__link:hover::after { transform: scaleX(1); }
+}
+html:not(.js) .hdr__toggle { display: none; }
+html:not(.js) .hdr__nav { position: static; visibility: visible; opacity: 1; transform: none; max-height: none; }
+@media (prefers-reduced-motion: reduce) { .hdr, .hdr__nav, .hdr__toggle span, .hdr__link::after { transition: none; } }
+
+/* ---------- Footer mínimo */
+.ftr { background: var(--c-bg); color: var(--c-ink); border-top: 1px solid var(--c-line); padding: var(--sp-5) 0; }
+.ftr__in { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; }
+.ftr__logo { height: 18px; width: auto; }
+.ftr__sig { font-size: var(--fs-eyebrow); letter-spacing: .16em; text-transform: uppercase; color: var(--c-ink-2); }
+
+/* ---------- Placeholder de seção (gerado pelo build quando sNN.html não existe) */
+.sec-ph { min-height: 60svh; display: flex; align-items: center; }
+
+/* s01 */
+/* S01 · Hero (light, Pixel Rain). Editorial: rótulo + título protagonista + 3 dados em hairlines. */
+#s01 { min-height: 100svh; padding-block: calc(var(--header-h) + var(--sp-4)) var(--sp-5); display: flex; }
+#s01 .s01-wrap { position: relative; z-index: 1; display: flex; flex-direction: column; row-gap: var(--sp-4); flex: 1; }
+
+/* anel hairline (linguagem da capa do deck); sem preenchimento, sem gradiente */
+#s01 .s01-ring { position: absolute; z-index: 0; display: none; right: -22vw; top: 12vw; width: 36vw; height: 36vw; color: var(--c-ink-3); pointer-events: none; }
+
+/* título: VIVA grande, linha 2 contida */
+#s01 .s01-main { display: grid; row-gap: var(--sp-4); flex: 1; align-content: center; }
+#s01 .s01-title { font-family: var(--font-display); font-weight: 300; color: var(--c-ink); letter-spacing: -.03em; }
+#s01 .s01-line { display: block; overflow: hidden; }
+#s01 .s01-line__in { display: block; }
+#s01 .s01-line--a { font-size: clamp(4rem, min(26vw, 30svh), 20rem); line-height: .86; padding-bottom: .06em; }
+#s01 .s01-line--b { font-size: clamp(1.75rem, min(10.4vw, 9svh), 5.5rem); line-height: 1.05; letter-spacing: -.025em; color: var(--c-ink-2); white-space: nowrap; padding-bottom: .1em; }
+
+#s01 .s01-lead { display: grid; row-gap: var(--sp-4); justify-items: start; }
+#s01 .s01-sub { font-family: var(--font-display); font-weight: 300; font-size: clamp(1.125rem, 1rem + .6vw, 1.75rem); line-height: 1.3; color: var(--c-ink); max-width: 22ch; text-wrap: balance; }
+
+/* hairline com símbolo VIVA vermelho no fim: único detalhe de cor */
+#s01 .s01-rule { display: flex; align-items: center; gap: var(--sp-3); }
+#s01 .s01-rule__line { flex: 1; height: 1px; background: var(--c-line-strong); transform-origin: 0 50%; }
+#s01 .s01-rule__sym { height: 20px; width: auto; flex: none; }
+
+/* 3 dados */
+#s01 .s01-facts { display: grid; margin-top: calc(var(--sp-4) * -1 + var(--sp-2)); }
+#s01 .s01-fact { padding: .55em 0; border-bottom: 1px solid var(--c-line); }
+#s01 .s01-fact:last-child { border-bottom: 0; }
+#s01 .s01-fact__v { font-family: var(--font-display); font-weight: 300; font-size: clamp(1.125rem, 1rem + 1vw, 1.75rem); line-height: 1.2; letter-spacing: -.012em; color: var(--c-ink); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 1023.98px) and (max-height: 720px) {
+  #s01 { padding-block: calc(var(--header-h) + var(--sp-3)) var(--sp-3); }
+  #s01 .s01-wrap { row-gap: var(--sp-3); } #s01 .s01-main { row-gap: var(--sp-3); } #s01 .s01-lead { row-gap: var(--sp-3); }
+  #s01 .s01-facts { margin-top: calc(var(--sp-3) * -1); }
+  #s01 .s01-fact { padding: .35em 0; }
+  #s01 .s01-line--a { font-size: clamp(4rem, min(24vw, 22svh), 20rem); }
+}
+
+@media (min-width: 640px) {
+  #s01 .s01-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--sp-5); }
+  #s01 .s01-fact { border-bottom: 0; padding: var(--sp-3) 0 0; }
+  #s01 .s01-fact__v { display: block; max-width: 16ch; }
+  #s01 .s01-fact__sep { display: none; } #s01 .s01-fact__loc { display: block; }
+}
+
+@media (min-width: 1024px) {
+  #s01 { padding-block: calc(var(--header-h) + var(--sp-5)) var(--sp-5); }
+  #s01 .s01-ring { display: block; }
+  #s01 .s01-main { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: var(--sp-6); align-items: end; align-content: center; }
+  #s01 .s01-line--a { font-size: clamp(8rem, min(16vw, 36svh), 15rem); }
+  #s01 .s01-line--b { font-size: clamp(2.5rem, min(6.4vw, 10svh), 6rem); }
+  #s01 .s01-lead { padding-bottom: .6em; }
+  #s01 .s01-facts { margin-top: 0; grid-template-columns: 1fr 1.35fr 1.2fr; }
+  #s01 .s01-fact__v { font-size: clamp(1.125rem, .7rem + 1vw, 1.75rem); max-width: none; white-space: nowrap; }
+  #s01 .s01-fact__sep { display: inline; } #s01 .s01-fact__loc { display: inline; }
+}
+
+/* entrada sutil; sem JS ou reduced motion = tudo visível */
+@keyframes s01-rise { from { transform: translate3d(0, 105%, 0); } to { transform: none; } }
+@keyframes s01-fade { from { opacity: 0; transform: translate3d(0, 12px, 0); } to { opacity: 1; transform: none; } }
+@keyframes s01-draw { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes s01-ring { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js #s01 .s01-line__in { animation: s01-rise 1s var(--ease-out) both; }
+  .js #s01 .s01-line--b .s01-line__in { animation-delay: .12s; }
+  .js #s01 [data-s01] { animation: s01-fade .8s var(--ease-out) both; }
+  .js #s01 .s01-ring { animation: s01-ring 1.8s var(--ease-out) both; }
+  .js #s01 .s01-rule { animation: none; }
+  .js #s01 .s01-rule__line { animation: s01-draw 1.2s var(--ease-out) .4s both; }
+  .js #s01 [data-s01="1"] { animation-delay: .35s; } .js #s01 [data-s01="3"] { animation-delay: .6s; }
+}
+
+/* s02 */
+/* s02 — limpo: cabeçalho enxuto, duas listas editoriais com hairlines, fecho em uma cor */
+#s02 .s02-head { display: grid; gap: var(--sp-4); margin-bottom: var(--sp-7); }
+#s02 .s02-numwrap { padding-top: var(--sp-3); border-top: 1px solid var(--c-line); }
+#s02 .s02-num {
+  display: block; font-family: var(--font-display); font-weight: 300; line-height: 1; letter-spacing: 0;
+  font-size: var(--fs-lede); color: var(--c-ink-3); font-variant-numeric: tabular-nums;
+}
+#s02 .s02-headtxt { padding-top: 0; }
+#s02 .s02-headtxt > * + * { margin-top: var(--sp-4); }
+#s02 .s02-headtxt > .s02-intro { margin-top: var(--sp-5); }
+#s02 .s02-intro { max-width: 36rem; }
+#s02 .s02-intro > * { margin: 0; text-wrap: pretty; }
+#s02 .s02-acc { margin-top: var(--sp-3); max-width: 36rem; }
+#s02 .s02-acc .acc__btn { min-height: 48px; padding: var(--sp-2) 0; }
+#s02 .s02-acc__lbl { font-size: var(--fs-eyebrow); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--c-ink-2); }
+
+/* duas colunas editoriais */
+#s02 .s02-evo { display: grid; gap: var(--sp-7); }
+#s02 .s02-axis, #s02 .s02-base, #s02 .s02-sym, #s02 .s02-p { display: none; }
+#s02 .s02-col { min-width: 0; }
+#s02 .s02-colhead {
+  margin: 0; padding-bottom: var(--sp-4); border-bottom: 1px solid var(--c-ink);
+  font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--c-ink-2);
+}
+#s02 .s02-col--next .s02-colhead { color: var(--c-accent-text); }
+#s02 .s02-list { list-style: none; margin: 0; padding: 0; display: block; }
+#s02 .s02-list li { padding: var(--sp-4) 0; border-bottom: 1px solid var(--c-line); min-height: 0; }
+#s02 .s02-txt { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-lede); line-height: 1.25; color: var(--c-ink); text-wrap: pretty; }
+#s02 .s02-col--done .s02-txt { color: var(--c-ink-2); }
+
+/* fecho */
+#s02 .s02-close {
+  margin: var(--sp-8) 0 0; padding: 0; border: 0; max-width: 46rem;
+  font-size: var(--fs-lede); line-height: 1.4; color: var(--c-ink); text-wrap: pretty;
+}
+#s02 .s02-close::before { display: none; }
+#s02 .s02-close__b { color: inherit; }
+
+@media (min-width: 1024px) {
+  #s02 .s02-head { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--sp-6); align-items: start; margin-bottom: var(--sp-8); }
+  #s02 .s02-evo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-7); }
+  #s02 .s02-list li { padding: var(--sp-5) 0; }
+}
+@media (prefers-reduced-motion: reduce) { #s02 * { transition: none !important; animation: none !important; } }
+
+/* s03 */
+/* s03 · Visão estratégica + funil (light, Pixel Rain) */
+#s03 .s03 { --s03-n: 40px; --s03-colgap: clamp(28px, 3vw, 48px); --s03-rowgap: var(--sp-7); --s03-t: clamp(1.75rem, 1.25rem + 2.1vw, 2.75rem); }
+
+/* ---------- Parte A */
+#s03 .s03-head { display: grid; gap: var(--sp-5); }
+#s03 .s03-head__lead { display: grid; justify-items: start; }
+#s03 .s03-head__lead .sec__num, #s03 .s03-funnel__head .sec__num { margin-bottom: var(--sp-5); }
+#s03 .s03-head__lead .eyebrow, #s03 .s03-funnel__head .eyebrow { margin: 0; }
+#s03 .s03-head__lead .title, #s03 .s03-funnel__head .title { margin: var(--sp-4) 0 0; font-size: var(--s03-t); line-height: 1.1; text-wrap: balance; }
+#s03 .s03-head__lead .title { max-width: 18ch; }
+#s03 .s03-head__text { display: grid; gap: var(--sp-4); align-content: start; }
+#s03 .s03-head__text .lede { max-width: 44ch; }
+
+#s03 .s03-pillars { list-style: none; padding: 0; margin: var(--sp-7) 0 0; border-top: 1px solid var(--c-ink); }
+#s03 .s03-pillar { padding: var(--sp-5) 0; border-bottom: 1px solid var(--c-line); font-family: var(--font-display); font-weight: 400; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); line-height: 1.15; color: var(--c-ink); text-wrap: balance; }
+
+/* expandir com o texto oficial integral */
+#s03 .s03-acc { margin-top: var(--sp-8); }
+#s03 .s03-det { display: grid; gap: var(--sp-6); max-width: 62ch; padding-top: var(--sp-5); padding-bottom: var(--sp-5); }
+#s03 .s03-det .lede, #s03 .s03-det .body { margin: 0; }
+#s03 .s03-det__pillars { margin: 0; display: grid; gap: var(--sp-5); }
+#s03 .s03-det__pillars dt { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-lede); line-height: 1.2; color: var(--c-ink); }
+#s03 .s03-det__pillars dd { margin: var(--sp-1) 0 0; line-height: 1.6; color: var(--c-ink-2); text-wrap: pretty; }
+#s03 .s03-det .s03-close { margin: 0; padding-left: var(--sp-4); border-left: 2px solid var(--c-accent); font-family: var(--font-display); font-weight: 300; font-size: var(--fs-lede); line-height: 1.4; color: var(--c-ink); text-wrap: pretty; }
+#s03 .s03-det__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-5); }
+#s03 .s03-det__steps h4 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-lede); line-height: 1.2; color: var(--c-ink); }
+#s03 .s03-det__steps p { margin: var(--sp-1) 0 0; line-height: 1.6; color: var(--c-ink-2); text-wrap: pretty; }
+
+/* ---------- Parte B */
+#s03 .s03-funnel { margin-top: var(--sp-8); padding-top: var(--sp-7); border-top: 1px solid var(--c-line); }
+#s03 .s03-funnel__head { display: grid; justify-items: start; }
+#s03 .s03-funnel__head .title { max-width: 20ch; }
+
+#s03 .s03-flow { list-style: none; margin: var(--sp-7) 0 0; padding: 0; display: grid; gap: var(--s03-rowgap); }
+#s03 .s03-step { position: relative; padding-left: calc(var(--s03-n) + var(--sp-4)); min-width: 0; }
+#s03 .s03-node {
+  position: absolute; left: 0; top: 0; display: grid; place-items: center; width: var(--s03-n); height: var(--s03-n);
+  border: 1px solid var(--c-ink); border-radius: 50%; background: var(--c-bg);
+  font-family: var(--font-display); font-weight: 400; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--c-ink);
+}
+#s03 .s03-step--last .s03-node { background: var(--c-ink); color: var(--c-bg); }
+#s03 .s03-step__body { padding-top: 6px; min-height: var(--s03-n); }
+#s03 .s03-step__t { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.25rem, 1.05rem + .8vw, 1.5rem); line-height: 1.2; color: var(--c-ink); text-wrap: balance; }
+#s03 .s03-step__d { margin: var(--sp-2) 0 0; font-size: var(--fs-body); line-height: 1.6; color: var(--c-ink-2); text-wrap: pretty; }
+#s03 .s03-rel { margin: var(--sp-3) 0 0; font-size: var(--fs-eyebrow); line-height: 1.5; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; color: var(--c-ink); font-variant-numeric: tabular-nums; }
+#s03 .s03-rel span { color: var(--c-accent-text); margin-right: .4em; }
+
+/* conectores: mobile = trilho vertical contínuo entre nós */
+#s03 .s03-link { position: absolute; background: var(--c-ink); }
+#s03 .s03-link--r, #s03 .s03-link--l, #s03 .s03-link--d {
+  left: calc(var(--s03-n) / 2 - .5px); width: 1px; top: calc(var(--s03-n) + 6px); bottom: calc(-1 * var(--s03-rowgap) + 6px);
+  transform-origin: top center;
+}
+#s03 .s03-link::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 7px; height: 7px; margin-left: -3.5px; border-right: 1px solid var(--c-ink); border-bottom: 1px solid var(--c-ink); transform: translateY(-1px) rotate(45deg); }
+
+/* estado inicial (só com JS e sem reduced motion): só transform/opacity */
+@media (prefers-reduced-motion: no-preference) {
+  .js #s03 .s03-step:not(.is-in) .s03-node { opacity: 0; transform: scale(.7); }
+  .js #s03 .s03-step:not(.is-in) .s03-step__body { opacity: 0; transform: translate3d(0, 22px, 0); }
+  .js #s03 .s03-step:not(.is-in) .s03-link { transform: scaleY(0); }
+  .js #s03 .s03-step:not(.is-in) .s03-link::after { opacity: 0; }
+  .js #s03 .s03-node { transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); transition-delay: var(--d, 0ms); }
+  .js #s03 .s03-step__body { transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); transition-delay: calc(var(--d, 0ms) + 120ms); }
+  .js #s03 .s03-link { transition: transform 1s var(--ease-out); transition-delay: calc(var(--d, 0ms) + 420ms); }
+  .js #s03 .s03-link::after { transition: opacity .4s var(--ease-out); transition-delay: calc(var(--d, 0ms) + 1250ms); }
+}
+
+@media (min-width: 640px) {
+  #s03 .s03-head__lead .title { max-width: 20ch; }
+}
+
+@media (min-width: 1024px) {
+  #s03 .s03-head { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--sp-8); align-items: end; }
+  #s03 .s03-head__text { padding-bottom: .35em; }
+  #s03 .s03-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--sp-7); }
+  #s03 .s03-pillar { padding: var(--sp-6) 0; }
+  #s03 .s03-flow { margin-top: var(--sp-7); }
+  #s03 .s03-step__body { padding-top: calc(var(--s03-n) + 20px); }
+
+  /* funil em serpentina: 3 colunas, 2 fileiras; a segunda corre da direita para a esquerda */
+  #s03 .s03-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s03-colgap); row-gap: var(--s03-rowgap); }
+  #s03 .s03-step { --d: calc(var(--i) * 260ms); }
+  #s03 .s03-step__body { padding-top: calc(var(--s03-n) + 16px); min-height: 0; }
+  #s03 .s03-step:nth-child(4) { grid-column: 3; grid-row: 2; }
+  #s03 .s03-step:nth-child(5) { grid-column: 2; grid-row: 2; }
+  #s03 .s03-step:nth-child(6) { grid-column: 1; grid-row: 2; }
+  #s03 .s03-link--r { left: calc(var(--s03-n) + 10px); right: calc(-1 * var(--s03-colgap) + 10px); width: auto; height: 1px; top: calc(var(--s03-n) / 2 - .5px); bottom: auto; transform-origin: left center; }
+  #s03 .s03-link--l { left: auto; right: calc(100% + 10px); width: calc(100% + var(--s03-colgap) - var(--s03-n) - 20px); height: 1px; top: calc(var(--s03-n) / 2 - .5px); bottom: auto; transform-origin: right center; }
+  #s03 .s03-link--r::after { left: auto; right: 0; bottom: auto; top: 50%; margin: -3.5px 0 0; transform: translateX(-1px) rotate(-45deg); }
+  #s03 .s03-link--l::after { left: 0; right: auto; bottom: auto; top: 50%; margin: -3.5px 0 0; transform: translateX(1px) rotate(135deg); }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .js #s03 .s03-step:not(.is-in) .s03-link--r, .js #s03 .s03-step:not(.is-in) .s03-link--l { transform: scaleX(0); }
+}
+
+/* s04 */
+/* s04 · A experiência presencial / Túnel da Decisão (dark) */
+#s04 { --s04-line: color-mix(in srgb, var(--viva-glow) 40%, var(--viva-campo)); background: var(--viva-navy); }
+#s04 .s04-in { position: relative; z-index: 1; }
+
+/* ---------- Túnel: fundo fixo na seção (sticky) com camadas em perspectiva */
+#s04 .s04-bg { --p: .4; position: absolute; inset: 0; z-index: 0; pointer-events: none; contain: layout paint; }
+#s04 .s04-bg__stick { position: sticky; top: 0; height: 100svh; min-height: 520px; overflow: hidden; }
+#s04 .s04-glow {
+  position: absolute; left: 50%; top: 50%; width: 120%; aspect-ratio: 1; translate: -50% -50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--viva-glow) 95%, var(--viva-campo) 5%) 0%, color-mix(in srgb, var(--viva-glow) 35%, transparent) 38%, transparent 72%);
+  opacity: calc(.55 + var(--p) * .4);
+  transform: scale(calc(.7 + var(--p) * .5));
+}
+#s04 .s04-layer { position: absolute; inset: 0; color: var(--s04-line); }
+#s04 .s04-layer--far, #s04 .s04-layer--mid, #s04 .s04-layer--near { will-change: transform; }
+#s04 .s04-layer svg { width: 100%; height: 100%; display: block; }
+#s04 .s04-layer--far  { opacity: .9; transform: scale(calc(1 + var(--p) * .35)); }
+#s04 .s04-layer--mid  { opacity: .7; transform: scale(calc(1 + var(--p) * .6)); }
+#s04 .s04-layer--near { opacity: .85; transform: scale(calc(1 + var(--p) * 1.4)); }
+#s04 .s04-vig {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, transparent 0%, color-mix(in srgb, var(--viva-navy) 55%, transparent) 70%, var(--viva-navy) 100%);
+}
+/* escurece o fundo atras do texto para garantir leitura */
+#s04 .s04-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--viva-navy) 78%, transparent) 0%, color-mix(in srgb, var(--viva-navy) 25%, transparent) 60%, transparent 100%); }
+@media (min-width: 1024px) { #s04 .s04-bg::after { background: linear-gradient(90deg, color-mix(in srgb, var(--viva-navy) 70%, transparent) 0%, transparent 55%); } }
+
+/* ---------- Abertura */
+#s04 .s04-intro { display: grid; gap: var(--sp-4); max-width: 980px; padding-bottom: var(--sp-7); }
+#s04 .s04-h2 { font-size: var(--fs-h1); max-width: 18ch; line-height: 1.04; }
+#s04 .s04-intro__txt { display: grid; gap: var(--sp-4); max-width: 56ch; margin-top: var(--sp-3); }
+#s04 .s04-intro__txt .lede { color: var(--c-ink); }
+
+/* ---------- Fluxo: trilha de luz vertical + 3 momentos */
+#s04 .s04-flow { --flow: 1; position: relative; display: grid; gap: var(--sp-8); padding-left: clamp(28px, 6vw, 56px); }
+#s04 .s04-rail { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--c-line); }
+#s04 .s04-rail__fill {
+  position: absolute; inset: 0; background: linear-gradient(to bottom, var(--viva-campo), var(--s04-line));
+  transform-origin: top; transform: scaleY(var(--flow)); box-shadow: 0 0 14px 1px color-mix(in srgb, var(--viva-glow) 80%, transparent);
+}
+#s04 .s04-m { position: relative; display: grid; gap: var(--sp-6); }
+#s04 .s04-m__dot {
+  position: absolute; left: calc(-1 * clamp(28px, 6vw, 56px)); top: .35em; translate: -50% 0;
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--viva-navy); border: 1px solid var(--s04-line); color: var(--c-ink);
+  font-family: var(--font-body); font-size: var(--fs-eyebrow); font-weight: 500; font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 6px var(--viva-navy), 0 0 22px color-mix(in srgb, var(--viva-glow) 90%, transparent);
+}
+#s04 .s04-m__dot i { font-style: normal; }
+#s04 .s04-m__txt { display: grid; gap: var(--sp-4); max-width: 58ch; align-content: start; }
+#s04 .s04-h3 { font-size: var(--fs-h2); line-height: 1.04; margin-bottom: var(--sp-2); }
+#s04 .s04-m__txt .lede { color: var(--c-ink); }
+#s04 .s04-leadin { color: var(--c-ink-2); margin-top: var(--sp-3); }
+#s04 .s04-m__media { display: grid; gap: var(--sp-5); }
+
+/* ---------- Perguntas: lista destacada */
+#s04 .s04-q { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--c-line-strong); }
+#s04 .s04-q li {
+  display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: var(--sp-4) var(--sp-5);
+  padding-block: var(--sp-5); border-bottom: 1px solid var(--c-line);
+}
+#s04 .s04-q__n { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 500; letter-spacing: .16em; font-variant-numeric: tabular-nums; color: var(--c-accent-text); }
+#s04 .s04-q__t { font-family: var(--font-display); font-weight: 300; font-size: clamp(1.4rem, 1rem + 1.8vw, 2.25rem); line-height: 1.18; letter-spacing: -.01em; color: var(--c-ink); text-wrap: balance; }
+
+/* ---------- Slots de imagem conceitual (.ph) */
+#s04 .s04-fig { margin: 0; display: grid; gap: var(--sp-3); }
+#s04 .s04-ph {
+  position: relative; border: 1px dashed color-mix(in srgb, var(--viva-campo) 38%, transparent); border-radius: var(--r-1);
+  background:
+    radial-gradient(70% 90% at 80% 10%, color-mix(in srgb, var(--viva-glow) 60%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--viva-navy) 60%, transparent), var(--viva-navy));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--viva-glow) 35%, transparent), 0 30px 80px -30px color-mix(in srgb, var(--viva-glow) 70%, transparent);
+}
+/* cantos de enquadramento */
+#s04 .s04-ph::before, #s04 .s04-ph::after { content: ""; position: absolute; width: 22px; height: 22px; border: 0 solid var(--c-ink-2); z-index: 2; pointer-events: none; }
+#s04 .s04-ph::before { left: 12px; top: 12px; border-width: 1px 0 0 1px; }
+#s04 .s04-ph::after { right: 12px; bottom: 12px; border-width: 0 1px 1px 0; }
+#s04 .s04-ph__tag { position: relative; z-index: 1; max-width: 34ch; line-height: 1.7; color: var(--c-ink-2); }
+/* quando a imagem entrar: <img> dentro do .ph cobre o slot; overlay azulado ja aplicado */
+#s04 .s04-ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+#s04 .s04-ph:has(> img) { border: 0; background: var(--viva-navy); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--viva-glow) 35%, transparent); overflow: hidden; padding: 0; }
+#s04 .s04-ph:has(> img)::before { content: none; }
+#s04 .s04-ph:has(> img)::after { z-index: 2; }
+#s04 .s04-fig__cap { font-size: var(--fs-eyebrow); font-weight: 500; text-transform: uppercase; letter-spacing: .14em; color: var(--c-ink-2); }
+
+/* ---------- Fecho */
+#s04 .s04-close { position: relative; margin-top: var(--sp-8); padding-block: var(--sp-8) var(--sp-6); display: grid; gap: var(--sp-6); justify-items: start; }
+#s04 .s04-close::before {
+  content: ""; position: absolute; left: 50%; top: 40%; width: min(1100px, 150%); aspect-ratio: 16 / 9; translate: -50% -50%; z-index: -1;
+  background: url("assets/viva/degrade.webp") center / cover no-repeat; opacity: .34;
+  -webkit-mask-image: radial-gradient(closest-side, black 0%, transparent 100%); mask-image: radial-gradient(closest-side, black 0%, transparent 100%);
+}
+#s04 .s04-close__mark { position: absolute; right: 0; top: 0; width: clamp(120px, 24vw, 280px); height: auto; opacity: .07; z-index: -1; }
+#s04 .s04-close__title { font-family: var(--font-display); font-weight: 300; font-size: var(--fs-display); line-height: .98; letter-spacing: -.025em; color: var(--c-ink); text-wrap: balance; }
+#s04 .s04-close__title b { font-weight: 500; }
+#s04 .s04-note { max-width: 62ch; padding: var(--sp-4) 0 var(--sp-4) var(--sp-5); border-left: 1px solid var(--c-accent); font-size: var(--fs-body); line-height: 1.6; color: var(--c-ink-2); text-wrap: pretty; }
+#s04 .s04-wm { position: absolute; right: 0; bottom: calc(-1 * var(--sp-5)); width: 28px; height: auto; opacity: .22; }
+
+/* ---------- Desktop: composicao assimetrica */
+@media (min-width: 1024px) {
+  #s04 .s04-m { grid-template-columns: repeat(12, 1fr); column-gap: var(--sp-5); row-gap: var(--sp-6); align-items: start; }
+  #s04 .s04-m--1 .s04-m__txt { grid-column: 1 / 6; }
+  #s04 .s04-m--1 .s04-m__media { grid-column: 6 / 13; grid-template-columns: repeat(8, 1fr); align-items: end; }
+  #s04 .s04-m--1 .s04-fig--wide { grid-column: 1 / 9; grid-row: 1; }
+  #s04 .s04-m--1 .s04-fig--tall { grid-column: 6 / 9; grid-row: 1; position: relative; z-index: 2; translate: 8% 38%; }
+  #s04 .s04-m--1 { padding-bottom: var(--sp-7); }
+  #s04 .s04-m--2 .s04-m__txt { grid-column: 1 / 6; }
+  #s04 .s04-m--2 .s04-q { grid-column: 6 / 13; }
+  #s04 .s04-m--2 .s04-m__media { grid-column: 3 / 12; }
+  #s04 .s04-m--3 .s04-m__media { grid-column: 1 / 8; grid-row: 1; }
+  #s04 .s04-m--3 .s04-m__txt { grid-column: 8 / 13; grid-row: 1; }
+}
+@media (min-width: 1440px) { #s04 .s04-flow { padding-left: 72px; } #s04 .s04-m__dot { left: -72px; } }
+
+/* ---------- Celular/tablet (<1024px): fundo estatico, sem will-change, sombras leves e sem blend */
+@media (max-width: 1023.98px) {
+  #s04 .s04-layer { will-change: auto !important; }
+  #s04 .s04-rail__fill { box-shadow: none; }
+  #s04 .s04-m__dot { box-shadow: 0 0 0 6px var(--viva-navy); }
+  #s04 .s04-ph { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--viva-glow) 35%, transparent); }
+}
+
+/* ---------- Movimento reduzido: estatico e legivel (o JS fixa --p e --flow) */
+@media (prefers-reduced-motion: reduce) {
+  #s04 .s04-layer, #s04 .s04-glow { will-change: auto; }
+  #s04 .s04-rail__fill { transition: none; }
+}
+
+/* ---------- Expandir "Ler mais" (texto oficial preservado, fechado por padrão) */
+#s04 .s04-more { border-top: 0; justify-self: start; width: 100%; max-width: 58ch; }
+#s04 .s04-more:last-child { border-bottom: 0; }
+#s04 .s04-more__btn { min-height: 44px; padding: 0; gap: var(--sp-3); justify-content: flex-start; font-size: var(--fs-eyebrow); font-weight: 500; text-transform: uppercase; letter-spacing: .14em; color: var(--c-ink-2); }
+#s04 .s04-more__btn:hover { color: var(--c-ink); }
+#s04 .s04-more .acc__inner > :last-child { margin-bottom: 0; }
+
+/* s05 */
+#s05 .s05-head { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-6); }
+#s05 .s05-head .sec__num { color: var(--c-ink-2); }
+#s05 .s05-intro { display: grid; gap: var(--sp-3); max-width: 62ch; margin-top: var(--sp-2); }
+#s05 .s05-intro .lede { color: var(--c-ink); }
+
+#s05 .s05-btn { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--sp-4); align-items: center; padding: var(--sp-4) 0; text-align: left; color: var(--c-ink); }
+#s05 .s05-btn__num { font-family: var(--font-display); font-weight: 300; font-size: clamp(2.2rem, 8vw, 3.6rem); line-height: .9; font-variant-numeric: tabular-nums; color: var(--c-ink); min-width: 1.1em; }
+#s05 .s05-btn__txt { min-width: 0; }
+#s05 .s05-btn__title { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-lede); line-height: 1.2; text-wrap: balance; }
+#s05 .s05-btn[aria-expanded="true"] .acc__icon { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-bg); }
+#s05 .s05-desc { margin: 0; max-width: 60ch; font-size: var(--fs-body); line-height: 1.55; color: var(--c-ink-2); text-wrap: pretty; }
+
+#s05 .s05-body { display: grid; gap: var(--sp-5); padding: 0 0 var(--sp-5); }
+#s05 .s05-result { margin: 0; padding: var(--sp-4); border-left: 2px solid var(--c-accent); background: var(--c-bg-alt); border-radius: 0 var(--r-1) var(--r-1) 0; font-size: var(--fs-body); line-height: 1.6; color: var(--c-ink); text-wrap: pretty; }
+#s05 .s05-result strong { display: block; margin-bottom: var(--sp-1); font-size: var(--fs-eyebrow); font-weight: 500; text-transform: uppercase; letter-spacing: .16em; color: var(--c-accent-text); }
+
+#s05 .s05-note { margin: var(--sp-6) 0 var(--sp-4); max-width: 62ch; font-size: var(--fs-body); line-height: 1.6; color: var(--c-ink); text-wrap: pretty; }
+#s05 .s05-more__btn { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); padding: var(--sp-3) 0; text-align: left; color: var(--c-ink-2); }
+#s05 .s05-more__title { font-size: var(--fs-small); font-weight: 500; letter-spacing: .04em; }
+#s05 .s05-more__body { display: grid; gap: var(--sp-3); max-width: 70ch; padding-bottom: var(--sp-4); font-size: var(--fs-body); line-height: 1.65; color: var(--c-ink-2); }
+#s05 .s05-more__body p { margin: 0; text-wrap: pretty; }
+
+@media (min-width: 640px) {
+  #s05 .s05-btn { column-gap: var(--sp-5); }
+  #s05 .s05-body { padding-left: calc(clamp(2.2rem, 8vw, 3.6rem) * 1.1 + var(--sp-5)); }
+}
+@media (min-width: 1024px) {
+  #s05 .s05-head { grid-template-columns: max-content minmax(0, 1fr); justify-content: space-between; column-gap: var(--sp-7); align-items: end; }
+  #s05 .s05-head .sec__num, #s05 .s05-head .eyebrow, #s05 .s05-head .title { grid-column: 1; }
+  #s05 .s05-head .title { white-space: nowrap; }
+  #s05 .s05-intro { grid-column: 2; grid-row: 1 / span 3; align-self: end; }
+}
+
+/* s06 */
+#s06 .s06-span{margin-top:var(--sp-6);padding-block:var(--sp-5);border-block:1px solid var(--c-line-strong)}
+#s06 .s06-span__text{font-size:var(--fs-lede);color:var(--c-ink-2);margin:0 0 var(--sp-4)}
+#s06 .s06-span__num{display:block;font-family:var(--font-display);font-weight:300;font-size:var(--fs-display);line-height:1;color:var(--c-ink);letter-spacing:-.01em;margin-top:var(--sp-2)}
+#s06 .s06-ruler{position:relative;height:28px}
+#s06 .s06-ruler__bar{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--c-line-strong);transform-origin:left;transform:scaleX(var(--s06-p,1))}
+#s06 .s06-ruler__ticks{list-style:none;margin:0;padding:0;position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,1fr)}
+#s06 .s06-ruler__ticks li{position:relative;border-left:1px solid var(--c-accent);opacity:var(--s06-t,1)}
+#s06 .s06-ruler__ticks li::after{content:"";position:absolute;left:0;top:50%;width:100%;height:6px;margin-top:-3px;background:var(--c-accent);opacity:.9}
+#s06 .s06-ruler__ticks li.is-open{border-left-style:dashed}
+#s06 .s06-ruler__ticks li.is-open::after{background:none;border-top:1px dashed var(--c-accent);height:0;margin-top:0}
+
+#s06 .s06-track{list-style:none;margin:var(--sp-7) 0 0;padding:0 0 0 28px;position:relative;display:grid;gap:var(--sp-6)}
+#s06 .s06-track::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:var(--c-line-strong);transform-origin:top;transform:scaleY(var(--s06-p,1))}
+#s06 .s06-step{position:relative;opacity:var(--s06-o,1);transform:translateY(var(--s06-y,0))}
+#s06 .s06-dot{position:absolute;left:-28px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--c-ink);box-shadow:0 0 0 5px var(--c-bg-alt);box-sizing:border-box}
+#s06 .s06-dot--event{background:var(--c-bg-alt);border:1.5px dashed var(--c-accent-text);left:calc(-29px - 0px);top:calc(var(--sp-4) + 4px)}
+#s06 .s06-step__when{font-family:var(--font-body);font-size:var(--fs-eyebrow);font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--c-ink-2);margin:0 0 var(--sp-2)}
+#s06 .s06-tbd{display:inline-block;color:var(--c-accent-text)}
+#s06 .s06-step__name{font-family:var(--font-display);font-weight:400;font-size:var(--fs-lede);line-height:1.2;color:var(--c-ink);margin:0 0 var(--sp-3)}
+#s06 .s06-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-2);font-size:var(--fs-small);line-height:1.5;color:var(--c-ink-2)}
+#s06 .s06-list li{padding-left:14px;position:relative}
+#s06 .s06-list li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:1px;background:var(--c-ink-2)}
+#s06 .s06-step__text{font-size:var(--fs-small);line-height:1.5;color:var(--c-ink-2);margin:0}
+#s06 .s06-step--event{padding:var(--sp-4);border:1px dashed var(--c-accent-text);border-radius:var(--r-2)}
+#s06 .s06-note{margin:var(--sp-7) 0 0;padding-top:var(--sp-4);border-top:1px solid var(--c-line-strong);max-width:62ch;color:var(--c-ink-2)}
+
+@media (min-width:1024px){
+  #s06 .s06-track{grid-template-columns:repeat(4,1fr);align-items:start;gap:var(--sp-4);padding:var(--sp-6) 0 0;margin-top:var(--sp-6)}
+  #s06 .s06-track::before{left:0;right:0;top:6px;bottom:auto;width:auto;height:1px;transform-origin:left;transform:scaleX(var(--s06-p,1))}
+  #s06 .s06-step{padding:var(--sp-4);border:1px solid transparent}
+  #s06 .s06-step--event{border:1px dashed var(--c-accent-text)}
+  #s06 .s06-dot,#s06 .s06-dot--event{left:var(--sp-4);top:calc(var(--sp-6) * -1)}
+}
+@media (prefers-reduced-motion:reduce){#s06 *{transition:none!important}}
+
+/* ---- enxugamento: listas dentro do expandir */
+#s06 .s06-step__name { margin-bottom: var(--sp-2); }
+#s06 .s06-acc .acc__btn { min-height: 44px; padding: var(--sp-1) 0; }
+#s06 .s06-acc__lbl { font-size: var(--fs-eyebrow); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--c-ink-2); }
+#s06 .s06-step--event .s06-acc { border-top-color: transparent; }
+#s06 .s06-acc:last-child { border-bottom: 0; }
+#s06 .s06-track { gap: var(--sp-5); margin-top: var(--sp-6); }
+#s06 .s06-note { text-wrap: pretty; }
+
+/* s07 */
+#s07 .s07-head{max-width:46rem;margin-bottom:var(--sp-7)}
+#s07 .s07-head .title{margin-block:var(--sp-3) var(--sp-4)}
+#s07 .s07-head .lede{max-width:40rem}
+
+#s07 .s07-price{border-block:1px solid var(--c-line-strong);padding-block:var(--sp-6)}
+#s07 .s07-price__label{margin:0 0 var(--sp-3)}
+#s07 .s07-price__value{margin:0;font-family:var(--font-display);font-weight:300;font-size:clamp(3rem,15.5vw,10.5rem);line-height:.95;letter-spacing:-.02em;color:var(--c-ink);display:flex;align-items:baseline;gap:.18em;white-space:nowrap;font-variant-numeric:tabular-nums}
+#s07 .s07-price__cur{font-size:.38em;font-weight:400;color:var(--c-ink-2);letter-spacing:0}
+#s07 .s07-price__terms{margin:var(--sp-4) 0 0;font-size:var(--fs-lede);font-weight:500;color:var(--c-ink)}
+
+#s07 .s07-price__terms{margin-bottom:var(--sp-4)}
+#s07 .s07-inst{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-3)}
+#s07 .s07-inst__item{display:grid;gap:var(--sp-1);border-top:1px solid var(--c-ink);padding-top:var(--sp-3)}
+#s07 .s07-inst__item .eyebrow{color:var(--c-ink-2)}
+#s07 .s07-inst__t{font-family:var(--font-display);font-size:var(--fs-body);color:var(--c-ink)}
+#s07 .s07-cta{margin-top:var(--sp-6)}
+#s07 .s07-ph{margin:var(--sp-3) 0 0;font-size:.75rem;color:var(--c-ink-2)}
+#s07 .s07-ph__tag{border:1px dashed var(--c-line-strong);padding:.3em .6em;display:inline-block}
+
+#s07 .s07-incl{margin-top:var(--sp-7)}
+#s07 .s07-incl__h{margin:0 0 var(--sp-4);font-family:var(--font-display);font-weight:400;font-size:var(--fs-lede);color:var(--c-ink)}
+#s07 .s07-incl__list{list-style:none;margin:0;padding:0;display:grid}
+#s07 .s07-incl__list li{position:relative;padding:var(--sp-3) 0 var(--sp-3) var(--sp-5);border-top:1px solid var(--c-line);font-size:var(--fs-body);color:var(--c-ink);text-wrap:pretty}
+#s07 .s07-incl__list li::before{content:"";position:absolute;left:0;top:1.45em;width:10px;height:2px;background:var(--c-accent)}
+#s07 .s07-incl__list li:last-child{border-bottom:1px solid var(--c-line)}
+
+#s07 .s07-pontual{margin:var(--sp-6) 0 0;padding:var(--sp-5);border-left:3px solid var(--c-accent);background:var(--c-bg-alt);font-family:var(--font-display);font-size:var(--fs-lede);line-height:1.35;color:var(--c-ink);text-wrap:balance;max-width:52rem}
+
+#s07 .s07-fis{margin:var(--sp-4) 0 0;max-width:52rem;font-size:var(--fs-body);color:var(--c-ink-2);text-wrap:pretty}
+#s07 .s07-cons{margin-top:var(--sp-7);border-block:1px solid var(--c-line)}
+#s07 .s07-q{font-family:var(--font-display);font-size:var(--fs-lede);font-weight:400;line-height:1.3;text-align:left;color:var(--c-ink);text-wrap:balance}
+#s07 .s07-cons .acc__inner{max-width:44rem}
+#s07 .s07-cons .acc__inner p,#s07 .s07-parc li{margin:0;font-size:var(--fs-body);color:var(--c-ink-2);text-wrap:pretty}
+#s07 .s07-parc{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-2)}
+#s07 .s07-parc strong{color:var(--c-ink);font-weight:500}
+#s07 .s07-qa__q{margin:0 0 var(--sp-2);font-family:var(--font-display);font-size:var(--fs-lede);font-weight:400;line-height:1.3;color:var(--c-ink);text-wrap:balance}
+#s07 .s07-qa p+p{margin-top:var(--sp-3)}
+
+@media (min-width:640px){
+  #s07 .s07-incl__list{grid-template-columns:1fr 1fr;column-gap:var(--sp-6)}
+  #s07 .s07-incl__list li:nth-last-child(2){border-bottom:1px solid var(--c-line)}
+}
+#s07 .s07-cons .acc__inner>*+*{margin-top:var(--sp-5)}
+#s07 .s07-cons .acc__inner .s07-qa p+p{margin-top:var(--sp-3)}
+
+/* s08 */
+/* s08 · Encerramento — universo VIVA em eco com o hero + assinatura Pixel Rain */
+#s08 { padding-block: calc(var(--header-h) + var(--sp-5)) var(--sp-6); min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+@media (min-width: 640px) { #s08 { padding-block: calc(var(--header-h) + var(--sp-6)) var(--sp-7); } }
+
+/* atmosfera contida */
+#s08 .s08-atmos { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+#s08 .s08-atmos__glow {
+  position: absolute; left: 50%; bottom: -8%; width: max(140%, 1400px); max-width: none; height: auto; transform: translateX(-50%);
+  opacity: .32;
+  -webkit-mask-image: radial-gradient(60% 55% at 50% 100%, black 0%, transparent 72%);
+          mask-image: radial-gradient(60% 55% at 50% 100%, black 0%, transparent 72%);
+}
+#s08 .s08-atmos__sym { position: absolute; right: -14%; top: 8%; width: min(78vw, 560px); height: auto; opacity: .05; }
+@media (min-width: 1024px) { #s08 .s08-atmos__sym { right: 2%; top: 6%; width: 520px; } }
+
+/* grade */
+#s08 .s08-grid { display: grid; gap: var(--sp-5); }
+#s08 .s08-head { display: grid; gap: var(--sp-3); }
+#s08 .s08-title { font-size: clamp(1.875rem, 1.3rem + 2.9vw, 4.5rem); line-height: 1.04; max-width: 17ch; }
+#s08 .s08-body { display: grid; gap: var(--sp-3); align-content: start; }
+#s08 .s08-p { font-size: clamp(.9375rem, .9rem + .2vw, 1.0625rem); line-height: 1.55; max-width: 52ch; }
+#s08 .s08-close { margin-top: var(--sp-2); max-width: 30ch; font-size: clamp(1.0625rem, 1rem + .5vw, 1.375rem); }
+#s08 .s08-close strong { font-weight: 400; }
+
+/* CTA único */
+#s08 .s08-cta { margin-top: var(--sp-3); display: grid; gap: var(--sp-3); justify-items: start; }
+#s08 .s08-btn { min-height: 56px; padding-inline: 1.75rem; font-size: var(--fs-body); gap: .9em; }
+@media (max-width: 400px) { #s08 .s08-btn { padding-inline: 1.1rem; letter-spacing: .06em; white-space: nowrap; font-size: .9rem; } }
+#s08 .s08-btn:hover { background: var(--c-btn-accent); color: white; }
+#s08 .s08-ph { max-width: 40ch; }
+#s08 .s08-ph__tag {
+  display: inline-block; padding: .55em .9em; border: 1px dashed var(--c-line-strong);
+  font-size: var(--fs-eyebrow); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; line-height: 1.5; color: var(--c-ink-2);
+}
+#s08 .s08-btn[aria-disabled="true"] { opacity: .85; }
+
+/* assinatura */
+#s08 .s08-sign { display: grid; gap: var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--c-line); }
+#s08 .s08-sign__logo { width: clamp(120px, 30vw, 168px); height: auto; opacity: .9; }
+#s08 .s08-sign__who { display: grid; gap: .1rem; }
+#s08 .s08-sign__who p { margin: 0; }
+#s08 .s08-sign__name { font-family: var(--font-display); font-weight: 300; font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); line-height: 1.1; letter-spacing: -.01em; color: var(--c-ink); }
+#s08 .s08-sign__role { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-body); color: var(--c-ink); }
+#s08 .s08-sign__studio { font-size: var(--fs-eyebrow); font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--c-ink-2); margin-top: .35rem !important; }
+
+/* telas curtas: compacta para o CTA caber na primeira dobra */
+@media (max-height: 700px) and (max-width: 639px) {
+  #s08 { padding-top: calc(var(--header-h) + var(--sp-3)); }
+  #s08 .s08-grid { gap: var(--sp-4); }
+  #s08 .s08-head .sec__num { display: none; }
+  #s08 .s08-title { font-size: 1.625rem; max-width: none; }
+  #s08 .s08-close { font-size: 1rem; margin-top: 0; max-width: none; }
+  #s08 .s08-btn { min-height: 52px; padding-inline: 1.25rem; letter-spacing: .04em; white-space: nowrap; }
+  #s08 .s08-ph__tag { padding: .4em .7em; line-height: 1.4; }
+  #s08 .s08-cta { margin-top: var(--sp-2); gap: var(--sp-2); }
+  #s08 .s08-p { font-size: .875rem; line-height: 1.45; }
+  #s08 .s08-body { gap: var(--sp-2); }
+}
+
+@media (min-width: 1024px) {
+  #s08 .s08-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: var(--sp-7); row-gap: var(--sp-6); align-items: start; }
+  #s08 .s08-body { padding-top: calc(var(--fs-small) * 2.2); }
+  #s08 .s08-sign { grid-column: 1 / -1; grid-template-columns: auto 1fr; align-items: end; column-gap: var(--sp-6); }
+  #s08 .s08-sign__who { justify-self: end; text-align: right; }
+}
+@media (max-height: 760px) and (min-width: 1024px) {
+  #s08 { padding-block: calc(var(--header-h) + var(--sp-4)) var(--sp-5); }
+  #s08 .s08-grid { row-gap: var(--sp-5); }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="hdr" data-theme="light" id="top">
+  <div class="hdr__bar">
+    <a class="hdr__brand" href="#s01" aria-label="Pixel Rain Studio, ir ao início">
+      <img class="hdr__logo hdr__logo--black" src="assets/pixel/logo-black.webp" width="1800" height="229" alt="Pixel Rain Studio">
+      <img class="hdr__logo hdr__logo--white" src="assets/pixel/logo-white.webp" width="1800" height="229" alt="" aria-hidden="true">
+    </a>
+    <button class="hdr__toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    <nav class="hdr__nav" id="nav" aria-label="Seções da proposta">
+      <ol class="hdr__list">
+          <li><a class="hdr__link" href="#s01" data-nav="s01">Início</a></li>
+          <li><a class="hdr__link" href="#s02" data-nav="s02">O momento</a></li>
+          <li><a class="hdr__link" href="#s03" data-nav="s03">Visão e funil</a></li>
+          <li><a class="hdr__link" href="#s04" data-nav="s04">Experiência</a></li>
+          <li><a class="hdr__link" href="#s05" data-nav="s05">Escopo</a></li>
+          <li><a class="hdr__link" href="#s06" data-nav="s06">Cronograma</a></li>
+          <li><a class="hdr__link" href="#s07" data-nav="s07">Investimento</a></li>
+          <li><a class="hdr__link" href="#s08" data-nav="s08">Próximo passo</a></li>
+      </ol>
+    </nav>
+  </div>
+  <div class="hdr__progress" aria-hidden="true"><span></span></div>
+</header>
+<main id="main">
+<section id="s01" class="sec" data-theme="light" aria-labelledby="s01-title">
+<svg class="s01-ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="49.7" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+<div class="sec__inner s01-wrap">
+  <div class="s01-main">
+    <h1 id="s01-title" class="s01-title">
+      <span class="s01-line s01-line--a"><span class="s01-line__in">VIVA<span class="sr-only"> &mdash; </span></span></span>
+      <span class="s01-line s01-line--b"><span class="s01-line__in">Lançamento&nbsp;2027</span></span>
+    </h1>
+    <div class="s01-lead" data-s01="1">
+      <h2 class="s01-sub">Chegou o&nbsp;momento de&nbsp;apresentar o&nbsp;VIVA ao&nbsp;mercado.</h2>
+      <a class="btn btn--primary s01-cta" href="#s02">Conheça o&nbsp;projeto <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </div>
+
+  <div class="s01-rule" aria-hidden="true" data-s01="2"><i class="s01-rule__line"></i><img class="s01-rule__sym" src="assets/viva/simbolo-vermelho.webp" alt="" width="354" height="382" decoding="async"></div>
+
+  <ul class="s01-facts" data-s01="3">
+    <li class="s01-fact"><span class="s01-fact__v">80 a&nbsp;100 convidados</span></li>
+    <li class="s01-fact"><span class="s01-fact__v">2027<span class="s01-fact__sep"> &middot; </span><span class="s01-fact__loc nowrap">Rio de&nbsp;Janeiro</span></span></li>
+    <li class="s01-fact"><span class="s01-fact__v">Lançamento presencial&nbsp;B2B</span></li>
+  </ul>
+</div>
+</section>
+
+<section id="s02" class="sec sec--alt" data-theme="light" aria-labelledby="s02-title">
+<div class="sec__inner s02">
+  <header class="s02-head">
+    <div class="s02-numwrap" data-reveal="fade" aria-hidden="true">
+      <span class="s02-num">01</span>
+    </div>
+    <div class="s02-headtxt">
+      <p class="eyebrow" data-reveal>O&nbsp;momento do&nbsp;VIVA</p>
+      <h2 id="s02-title" class="title" data-reveal="mask">Uma&nbsp;nova etapa do&nbsp;que&nbsp;já construímos&nbsp;juntos.</h2>
+      <div class="s02-intro">
+        <p class="lede" data-reveal>Durante o&nbsp;desenvolvimento do&nbsp;MVP, estruturamos toda a&nbsp;base estratégica, visual e&nbsp;operacional do&nbsp;VIVA.</p>
+      </div>
+      <div class="acc s02-acc" data-acc data-reveal>
+        <h3 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="s02-more-panel" id="s02-more-btn"><span class="s02-acc__lbl">Ver detalhes</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
+        <div class="acc__panel" id="s02-more-panel" role="region" aria-labelledby="s02-more-btn" hidden><div class="acc__inner">
+          <p class="body">Agora, com&nbsp;o&nbsp;produto preparado para&nbsp;entrar no&nbsp;mercado, vamos aproveitar essa inteligência para&nbsp;construir seu primeiro lançamento comercial.</p>
+        </div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="s02-evo">
+    <section class="s02-col s02-col--done" aria-labelledby="s02-done">
+      <h3 id="s02-done" class="s02-colhead" data-reveal><svg class="s02-sym" viewBox="777 366 354 382" aria-hidden="true"><path fill="currentColor" d="M845.417 484.72C872.137 500.873 884.783 510.871 915.709 511.202C948.323 511.532 977.776 487.262 1002.42 467.814C1084.06 399.826 1107.28 353.101 1127.47 370.007C1133.39 374.96 1129.84 383.016 1126.57 388.762C1098.16 438.423 946.024 712.225 928.604 740.655C925.766 745.311 923.072 747.787 917.972 747.787C913.446 747.787 911.255 745.344 907.484 740.655C897.283 727.976 779.7 488.069 779.7 488.069C777.58 483.759 775.709 475.177 778.906 470.224C781.204 466.658 786.014 463.323 791.585 463.323C800.257 463.323 812.87 466 845.417 484.72Z"/></svg>O&nbsp;que&nbsp;já construímos</h3>
+      <ul class="s02-list" data-reveal-stagger="60"><li><span class="s02-txt">Estruturação do&nbsp;MVP<span class="s02-p">;</span></span></li><li><span class="s02-txt">Branding e&nbsp;posicionamento<span class="s02-p">;</span></span></li><li><span class="s02-txt">Identidade visual<span class="s02-p">;</span></span></li><li><span class="s02-txt">Comunicação da&nbsp;marca<span class="s02-p">;</span></span></li><li><span class="s02-txt">Apresentação e&nbsp;deck operacional<span class="s02-p">.</span></span></li></ul>
+    </section>
+
+    <div class="s02-axis" aria-hidden="true">
+      <svg class="s02-axis__v" viewBox="0 0 24 48" preserveAspectRatio="none"><path d="M12 0v40M6 34l6 8 6-8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <section class="s02-col s02-col--next" aria-labelledby="s02-next">
+      <h3 id="s02-next" class="s02-colhead" data-reveal data-reveal-delay="120">O&nbsp;que&nbsp;vamos construir agora</h3>
+      <ul class="s02-list" data-reveal-stagger="60"><li><span class="s02-txt">Estratégia de&nbsp;lançamento<span class="s02-p">;</span></span></li><li><span class="s02-txt">Campanha de&nbsp;comunicação<span class="s02-p">;</span></span></li><li><span class="s02-txt">Materiais de&nbsp;apoio comercial<span class="s02-p">;</span></span></li><li><span class="s02-txt">Experiência presencial<span class="s02-p">;</span></span></li><li><span class="s02-txt">Continuidade pós-lançamento<span class="s02-p">.</span></span></li></ul>
+    </section>
+  </div>
+
+
+  <p class="s02-close title" data-reveal="mask">Toda a&nbsp;estrutura já desenvolvida será aproveitada. <span class="s02-close__b">Dessa forma, concentramos o&nbsp;novo investimento exclusivamente nas&nbsp;necessidades desta&nbsp;etapa.</span></p>
+</div>
+</section>
+
+<section id="s03" class="sec" data-theme="light" aria-labelledby="s03-title">
+<div class="sec__inner s03">
+  <!-- Parte A · 02 -->
+  <header class="s03-head">
+    <div class="s03-head__lead">
+      <span class="sec__num" data-reveal>02</span>
+      <p class="eyebrow" data-reveal>Como enxergamos esse lançamento</p>
+      <h2 id="s03-title" class="title" data-reveal="mask">Uma&nbsp;experiência direcionada a&nbsp;quem toma&nbsp;decisões.</h2>
+    </div>
+    <div class="s03-head__text">
+      <p class="lede" data-reveal>O&nbsp;objetivo é reunir entre 80 e&nbsp;100 pessoas em&nbsp;um&nbsp;ambiente preparado para&nbsp;apresentar o&nbsp;produto, provocar reflexões e&nbsp;abrir oportunidades&nbsp;comerciais.</p>
+    </div>
+  </header>
+
+  <ul class="s03-pillars" data-reveal-stagger="120">
+    <li class="s03-pillar">Apresentação direcionada</li>
+    <li class="s03-pillar">Experiência prática</li>
+    <li class="s03-pillar">Oportunidade comercial</li>
+  </ul>
+
+  <!-- Parte B · 03 -->
+  <div class="s03-funnel">
+    <div class="s03-funnel__head">
+      <span class="sec__num" data-reveal>03</span>
+      <p class="eyebrow" data-reveal>O&nbsp;funil de&nbsp;lançamento</p>
+      <h3 class="title" data-reveal="mask">Do&nbsp;primeiro convite à&nbsp;decisão de&nbsp;adesão.</h3>
+    </div>
+
+    <ol class="s03-flow">
+      <li class="s03-step" style="--i:0" data-reveal="fade">
+        <span class="s03-node" aria-hidden="true">01</span>
+        <div class="s03-step__body"><h4 class="s03-step__t"><span class="sr-only">01 — </span>Convite direcionado</h4></div>
+        <span class="s03-link s03-link--r" aria-hidden="true"></span>
+      </li>
+      <li class="s03-step" style="--i:1" data-reveal="fade">
+        <span class="s03-node" aria-hidden="true">02</span>
+        <div class="s03-step__body"><h4 class="s03-step__t"><span class="sr-only">02 — </span>Apresentação e&nbsp;confirmação</h4></div>
+        <span class="s03-link s03-link--r" aria-hidden="true"></span>
+      </li>
+      <li class="s03-step" style="--i:2" data-reveal="fade">
+        <span class="s03-node" aria-hidden="true">03</span>
+        <div class="s03-step__body"><h4 class="s03-step__t"><span class="sr-only">03 — </span>Experiência presencial</h4></div>
+        <span class="s03-link s03-link--d" aria-hidden="true"></span>
+      </li>
+      <li class="s03-step" style="--i:0" data-reveal="fade">
+        <span class="s03-node" aria-hidden="true">04</span>
+        <div class="s03-step__body"><h4 class="s03-step__t"><span class="sr-only">04 — </span>Demonstração do&nbsp;VIVA</h4></div>
+        <span class="s03-link s03-link--l" aria-hidden="true"></span>
+      </li>
+      <li class="s03-step" style="--i:1" data-reveal="fade">
+        <span class="s03-node" aria-hidden="true">05</span>
+        <div class="s03-step__body"><h4 class="s03-step__t"><span class="sr-only">05 — </span>Proposta de&nbsp;adesão</h4></div>
+        <span class="s03-link s03-link--l" aria-hidden="true"></span>
+      </li>
+      <li class="s03-step s03-step--last" style="--i:2" data-reveal="fade">
+        <span class="s03-node" aria-hidden="true">06</span>
+        <div class="s03-step__body"><h4 class="s03-step__t"><span class="sr-only">06 — </span>Continuidade comercial</h4></div>
+      </li>
+    </ol>
+  </div>
+
+  <!-- Texto oficial integral, fechado por padrão -->
+  <div class="acc s03-acc" data-acc>
+    <h3 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="s03-det-panel" id="s03-det-btn"><span>Ver o&nbsp;funil em&nbsp;detalhe</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
+    <div class="acc__panel" id="s03-det-panel" role="region" aria-labelledby="s03-det-btn" hidden><div class="acc__inner">
+      <div class="s03-det">
+        <p class="lede">O&nbsp;VIVA é uma&nbsp;solução B2B. Seu primeiro lançamento será direcionado a&nbsp;empresários, diretores e&nbsp;gestores que&nbsp;já investem em&nbsp;saúde e&nbsp;segurança do&nbsp;trabalho e&nbsp;que&nbsp;podem potencializar suas decisões a&nbsp;partir dos&nbsp;dados que&nbsp;possuem.</p>
+        <p class="body">Considerando a&nbsp;base de&nbsp;relacionamento existente e&nbsp;o&nbsp;perfil dos&nbsp;convidados, propomos uma&nbsp;campanha direcionada, sem a&nbsp;necessidade de&nbsp;uma&nbsp;estrutura de&nbsp;lançamento digital de&nbsp;grande&nbsp;escala.</p>
+        <dl class="s03-det__pillars">
+          <div><dt>Apresentação direcionada</dt><dd>Uma&nbsp;comunicação pensada para&nbsp;alcançar os&nbsp;profissionais que&nbsp;participam das&nbsp;decisões estratégicas das&nbsp;empresas.</dd></div>
+          <div><dt>Experiência prática</dt><dd>Um&nbsp;ambiente que&nbsp;permita ao&nbsp;empresário compreender o&nbsp;potencial das&nbsp;informações de&nbsp;saúde e&nbsp;segurança do&nbsp;seu próprio&nbsp;negócio.</dd></div>
+          <div><dt>Oportunidade comercial</dt><dd>Uma&nbsp;experiência conduzida até a&nbsp;apresentação da&nbsp;proposta de&nbsp;adesão ao&nbsp;VIVA, preparando o&nbsp;caminho para&nbsp;a&nbsp;negociação.</dd></div>
+        </dl>
+        <p class="s03-close">O&nbsp;encontro também será uma&nbsp;oportunidade para&nbsp;ouvir o&nbsp;mercado, compreender a&nbsp;percepção de&nbsp;valor da&nbsp;solução e&nbsp;colher informações que&nbsp;contribuam para&nbsp;sua evolução&nbsp;comercial.</p>
+        <p class="body">Cada ponto de&nbsp;contato terá uma&nbsp;função dentro do&nbsp;lançamento. Vamos construir uma&nbsp;comunicação que&nbsp;acompanhe o&nbsp;empresário antes, durante e&nbsp;depois do&nbsp;evento.</p>
+        <ol class="s03-det__steps">
+          <li><h4>01 — Convite direcionado</h4><p>Despertar a&nbsp;curiosidade de&nbsp;clientes e&nbsp;potenciais clientes, priorizando a&nbsp;presença dos&nbsp;tomadores de&nbsp;decisão.</p></li>
+          <li><h4>02 — Apresentação e&nbsp;confirmação</h4><p>Uma&nbsp;página de&nbsp;lançamento apresentará a&nbsp;proposta do&nbsp;encontro e&nbsp;permitirá que&nbsp;os&nbsp;convidados confirmem sua&nbsp;participação.</p></li>
+          <li><h4>03 — Experiência presencial</h4><p>Receber os&nbsp;participantes em&nbsp;um&nbsp;ambiente que&nbsp;provoque reflexões sobre a&nbsp;forma como conduzem a&nbsp;saúde e&nbsp;segurança dentro de&nbsp;suas&nbsp;empresas.</p></li>
+          <li><h4>04 — Demonstração do&nbsp;VIVA</h4><p>Apresentar a&nbsp;solução e&nbsp;proporcionar uma&nbsp;experiência prática, utilizando os&nbsp;indicadores da&nbsp;própria empresa de&nbsp;cada participante, quando&nbsp;disponíveis.</p></li>
+          <li><h4>05 — Proposta de&nbsp;adesão</h4><p>Apresentar o&nbsp;modelo comercial do&nbsp;VIVA e&nbsp;permitir que&nbsp;os&nbsp;empresários manifestem interesse na&nbsp;contratação da&nbsp;solução.</p></li>
+          <li><h4>06 — Continuidade comercial</h4><p>Disponibilizar materiais que&nbsp;apoiem o&nbsp;relacionamento com&nbsp;os&nbsp;participantes e&nbsp;o&nbsp;acompanhamento das&nbsp;oportunidades após o&nbsp;evento.</p></li>
+        </ol>
+      </div>
+    </div></div>
+  </div>
+</div>
+</section>
+
+<section id="s04" class="sec" data-theme="dark" aria-labelledby="s04-title">
+<div class="s04-bg" aria-hidden="true">
+  <div class="s04-bg__stick">
+    <div class="s04-glow"></div>
+    <div class="s04-layer s04-layer--far"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="765" y="478.1" width="70" height="43.8" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.18" vector-effect="non-scaling-stroke"/><rect x="749.3" y="468.3" width="101.5" height="63.4" fill="none" stroke="currentColor" stroke-width="1" opacity="0.23" vector-effect="non-scaling-stroke"/><rect x="726.4" y="454" width="147.2" height="92" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.28" vector-effect="non-scaling-stroke"/><rect x="693.3" y="433.3" width="213.4" height="133.4" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.33" vector-effect="non-scaling-stroke"/><rect x="645.3" y="403.3" width="309.4" height="193.4" fill="none" stroke="currentColor" stroke-width="1.7" opacity="0.38" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="s04-layer s04-layer--mid"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><line x1="909.9" y1="502.7" x2="2298.8" y2="537.2" stroke="currentColor" stroke-width="1" opacity="0.5" vector-effect="non-scaling-stroke"/><line x1="907.5" y1="514.5" x2="2265.6" y2="698" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="901.8" y1="525.9" x2="2187.9" y2="852.8" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="893" y1="536.4" x2="2068" y2="996.8" stroke="currentColor" stroke-width="1" opacity="0.5" vector-effect="non-scaling-stroke"/><line x1="881.4" y1="545.9" x2="1909.6" y2="1125.8" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="867.3" y1="554" x2="1717.5" y2="1235.8" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="851.1" y1="560.4" x2="1497.5" y2="1323.4" stroke="currentColor" stroke-width="1" opacity="0.5" vector-effect="non-scaling-stroke"/><line x1="833.5" y1="565" x2="1256.3" y2="1385.9" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="814.8" y1="567.6" x2="1001.2" y2="1421.6" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="795.6" y1="568.1" x2="740" y2="1429.3" stroke="currentColor" stroke-width="1" opacity="0.5" vector-effect="non-scaling-stroke"/><line x1="776.6" y1="566.6" x2="480.7" y2="1408.7" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="758.3" y1="563.1" x2="231" y2="1360.5" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="741.2" y1="557.7" x2="-1.3" y2="1286.2" stroke="currentColor" stroke-width="1" opacity="0.5" vector-effect="non-scaling-stroke"/><line x1="726" y1="550.4" x2="-209.4" y2="1187.9" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="713" y1="541.7" x2="-386.7" y2="1068.8" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="702.6" y1="531.7" x2="-528" y2="932.4" stroke="currentColor" stroke-width="1" opacity="0.5" vector-effect="non-scaling-stroke"/><line x1="695.2" y1="520.7" x2="-628.9" y2="782.9" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="691" y1="509.1" x2="-686.4" y2="624.7" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="690.1" y1="497.3" x2="-698.8" y2="462.8" stroke="currentColor" stroke-width="1" opacity="0.5" vector-effect="non-scaling-stroke"/><line x1="692.5" y1="485.5" x2="-665.6" y2="302" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="698.2" y1="474.1" x2="-587.9" y2="147.2" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="707" y1="463.6" x2="-468" y2="3.2" stroke="currentColor" stroke-width="1" opacity="0.5" vector-effect="non-scaling-stroke"/><line x1="718.6" y1="454.1" x2="-309.6" y2="-125.8" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="732.7" y1="446" x2="-117.5" y2="-235.8" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="748.9" y1="439.6" x2="102.5" y2="-323.4" stroke="currentColor" stroke-width="1" opacity="0.5" vector-effect="non-scaling-stroke"/><line x1="766.5" y1="435" x2="343.7" y2="-385.9" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="785.2" y1="432.4" x2="598.8" y2="-421.6" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="804.4" y1="431.9" x2="860" y2="-429.3" stroke="currentColor" stroke-width="1" opacity="0.5" vector-effect="non-scaling-stroke"/><line x1="823.4" y1="433.4" x2="1119.3" y2="-408.7" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="841.7" y1="436.9" x2="1369" y2="-360.5" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="858.8" y1="442.3" x2="1601.3" y2="-286.2" stroke="currentColor" stroke-width="1" opacity="0.5" vector-effect="non-scaling-stroke"/><line x1="874" y1="449.6" x2="1809.4" y2="-187.9" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="887" y1="458.3" x2="1986.7" y2="-68.8" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="897.4" y1="468.3" x2="2128" y2="67.6" stroke="currentColor" stroke-width="1" opacity="0.5" vector-effect="non-scaling-stroke"/><line x1="904.8" y1="479.3" x2="2228.9" y2="217.1" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/><line x1="909" y1="490.9" x2="2286.4" y2="375.3" stroke="currentColor" stroke-width="1" opacity="0.24" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="s04-layer s04-layer--near"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="575.7" y="359.8" width="448.7" height="280.4" fill="none" stroke="currentColor" stroke-width="1.9" opacity="0.43" vector-effect="non-scaling-stroke"/><rect x="474.7" y="296.7" width="650.6" height="406.6" fill="none" stroke="currentColor" stroke-width="2.1" opacity="0.48" vector-effect="non-scaling-stroke"/><rect x="328.3" y="205.2" width="943.4" height="589.6" fill="none" stroke="currentColor" stroke-width="2.3" opacity="0.53" vector-effect="non-scaling-stroke"/><rect x="116.1" y="72.5" width="1367.9" height="854.9" fill="none" stroke="currentColor" stroke-width="2.6" opacity="0.58" vector-effect="non-scaling-stroke"/><rect x="-191.7" y="-119.8" width="1983.4" height="1239.6" fill="none" stroke="currentColor" stroke-width="2.8" opacity="0.63" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="s04-vig"></div>
+  </div>
+</div>
+
+<div class="sec__inner s04-in">
+  <header class="s04-intro">
+    <span class="sec__num" data-reveal>04</span>
+    <p class="eyebrow" data-reveal>A&nbsp;experiência presencial</p>
+    <h2 id="s04-title" class="title s04-h2" data-reveal="mask">Quem não&nbsp;conhece seus dados, como pode tomar melhores&nbsp;decisões?</h2>
+    <div class="s04-intro__txt" data-reveal data-reveal-delay="120">
+      <p class="lede">Queremos construir um&nbsp;ambiente que&nbsp;faça o&nbsp;empresário refletir sobre suas escolhas antes mesmo de&nbsp;conhecer o&nbsp;VIVA.</p>
+      <div class="acc s04-more" data-acc>
+              <h4 class="acc__h"><button class="acc__btn s04-more__btn" type="button" aria-expanded="false" aria-controls="s04-i-panel" id="s04-i-btn"><span>Ler mais</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+              <div class="acc__panel" id="s04-i-panel" role="region" aria-labelledby="s04-i-btn" hidden><div class="acc__inner">
+                <p class="body">A&nbsp;experiência começa na&nbsp;chegada, passa pelas provocações do&nbsp;ambiente e&nbsp;ganha profundidade durante a&nbsp;apresentação da&nbsp;solução.</p>
+              </div></div>
+            </div>
+    </div>
+  </header>
+
+  <div class="s04-flow">
+    <div class="s04-rail" aria-hidden="true"><span class="s04-rail__fill"></span></div>
+
+    <article class="s04-m s04-m--1" aria-labelledby="s04-m1">
+      <span class="s04-m__dot" aria-hidden="true"><i>1</i></span>
+      <div class="s04-m__txt">
+        <h3 id="s04-m1" class="title s04-h3" data-reveal>O&nbsp;Túnel da&nbsp;Decisão</h3>
+        <p class="lede" data-reveal data-reveal-delay="80">Uma&nbsp;proposta de&nbsp;ambientação que&nbsp;conduz o&nbsp;participante por&nbsp;reflexões sobre suas responsabilidades, desafios e&nbsp;escolhas na&nbsp;gestão da&nbsp;saúde e&nbsp;segurança do&nbsp;trabalho.</p>
+        <div class="acc s04-more" data-acc data-reveal data-reveal-delay="140">
+          <h4 class="acc__h"><button class="acc__btn s04-more__btn" type="button" aria-expanded="false" aria-controls="s04-m1x-panel" id="s04-m1x-btn"><span>Ler mais</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+          <div class="acc__panel" id="s04-m1x-panel" role="region" aria-labelledby="s04-m1x-btn" hidden><div class="acc__inner">
+            <p class="body">Totens, mensagens, elementos visuais e&nbsp;direcionamento de&nbsp;iluminação ajudarão a&nbsp;construir essa&nbsp;experiência.</p>
+          </div></div>
+        </div>
+      </div>
+      <div class="s04-m__media">
+        <figure class="s04-fig s04-fig--wide" data-reveal>
+          <div class="ph s04-ph" style="--ph-ratio:16 / 9">
+            <img src="assets/viva/s04-tunel-800.webp" srcset="assets/viva/s04-tunel-800.webp 800w, assets/viva/s04-tunel-1400.webp 1400w" sizes="(min-width:1024px) 52vw, 100vw" alt="Túnel de acesso iluminado por linhas de luz azul, com totens VIVA com as mensagens Decisão com direção, Gestão com clareza e Toda decisão precisa de um norte" width="1400" height="788" loading="lazy" decoding="async" style="object-position:50% 50%">
+          </div>
+          <figcaption class="s04-fig__cap">Referência conceitual, não&nbsp;é projeto&nbsp;aprovado</figcaption>
+        </figure>
+        <figure class="s04-fig s04-fig--tall" data-reveal>
+          <div class="ph s04-ph" style="--ph-ratio:4 / 5">
+            <img src="assets/viva/s04-retrato-brinde-800.webp" srcset="assets/viva/s04-retrato-brinde-800.webp 800w, assets/viva/s04-retrato-brinde-1400.webp 1400w" sizes="(min-width:1024px) 22vw, 100vw" alt="Mulher de blazer azul-marinho com crachá e cordão VIVA, carregando uma ecobag azul-marinho com o logo e o pattern de setas VIVA, com um caderno dentro" width="1122" height="1402" loading="lazy" decoding="async" style="object-position:50% 60%">
+          </div>
+          <figcaption class="s04-fig__cap">Referência conceitual, não&nbsp;é projeto&nbsp;aprovado</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="s04-m s04-m--2" aria-labelledby="s04-m2">
+      <span class="s04-m__dot" aria-hidden="true"><i>2</i></span>
+      <div class="s04-m__txt">
+        <h3 id="s04-m2" class="title s04-h3" data-reveal>O&nbsp;momento da&nbsp;descoberta</h3>
+        <p class="lede" data-reveal data-reveal-delay="80">Durante o&nbsp;encontro, propomos que&nbsp;os&nbsp;empresários tenham acesso aos indicadores de&nbsp;suas próprias empresas, por&nbsp;meio de&nbsp;uma&nbsp;experiência individual conduzida pela equipe do&nbsp;VIVA.</p>
+        <p class="body s04-leadin" data-reveal data-reveal-delay="140">A&nbsp;partir dessas informações, queremos estimular&nbsp;reflexões:</p>
+      </div>
+      <ul class="s04-q" data-reveal-stagger="110">
+        <li><span class="s04-q__n" aria-hidden="true">01</span><span class="s04-q__t">O&nbsp;que&nbsp;esses dados revelam sobre minha&nbsp;empresa?</span></li>
+        <li><span class="s04-q__n" aria-hidden="true">02</span><span class="s04-q__t">Quais decisões posso tomar a&nbsp;partir dessas&nbsp;informações?</span></li>
+        <li><span class="s04-q__n" aria-hidden="true">03</span><span class="s04-q__t">Como posso aproveitar melhor os&nbsp;investimentos que&nbsp;já&nbsp;realizo?</span></li>
+        <li><span class="s04-q__n" aria-hidden="true">04</span><span class="s04-q__t">Quais oportunidades ainda não&nbsp;estou&nbsp;enxergando?</span></li>
+      </ul>
+      <div class="s04-m__media s04-m__media--single">
+        <figure class="s04-fig s04-fig--a" data-reveal>
+          <div class="ph s04-ph" style="--ph-ratio:1636 / 961">
+            <img src="assets/viva/s04-decisao-dashboard-800.webp" srcset="assets/viva/s04-decisao-dashboard-800.webp 800w, assets/viva/s04-decisao-dashboard-1400.webp 1400w" sizes="(min-width:1024px) 62vw, 100vw" alt="Executivo de óculos, pensativo, analisando em um tablet um painel de indicadores da empresa VIVA, em ambiente escuro com luz azul e vermelha" width="1400" height="822" loading="lazy" decoding="async" style="object-position:40% 50%">
+          </div>
+          <figcaption class="s04-fig__cap">Referência conceitual, não&nbsp;é projeto&nbsp;aprovado</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="s04-m s04-m--3" aria-labelledby="s04-m3">
+      <span class="s04-m__dot" aria-hidden="true"><i>3</i></span>
+      <div class="s04-m__txt">
+        <h3 id="s04-m3" class="title s04-h3" data-reveal>O&nbsp;momento da&nbsp;escolha</h3>
+        <p class="lede" data-reveal data-reveal-delay="80">Depois de&nbsp;compreender os&nbsp;desafios e&nbsp;conhecer seus próprios indicadores, o&nbsp;empresário será apresentado ao&nbsp;VIVA como uma&nbsp;ferramenta de&nbsp;apoio à&nbsp;tomada de&nbsp;decisão.</p>
+        <div class="acc s04-more" data-acc data-reveal data-reveal-delay="140">
+          <h4 class="acc__h"><button class="acc__btn s04-more__btn" type="button" aria-expanded="false" aria-controls="s04-m3x-panel" id="s04-m3x-btn"><span>Ler mais</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+          <div class="acc__panel" id="s04-m3x-panel" role="region" aria-labelledby="s04-m3x-btn" hidden><div class="acc__inner">
+            <p class="body">Nesse momento, entra a&nbsp;apresentação da&nbsp;solução, sua proposta de&nbsp;valor e&nbsp;as&nbsp;possibilidades de&nbsp;adesão.</p>
+            <p class="body">A&nbsp;experiência também poderá evidenciar como o&nbsp;VIVA e&nbsp;a&nbsp;CRED MHS se&nbsp;complementam, respeitando o&nbsp;papel de&nbsp;cada solução dentro da&nbsp;operação das&nbsp;empresas.</p>
+          </div></div>
+        </div>
+      </div>
+      <div class="s04-m__media">
+        <figure class="s04-fig s04-fig--stage" data-reveal>
+          <div class="ph s04-ph" style="--ph-ratio:1636 / 961">
+            <img src="assets/viva/s04-paineis-fachada-800.webp" srcset="assets/viva/s04-paineis-fachada-800.webp 800w, assets/viva/s04-paineis-fachada-1400.webp 1400w" sizes="(min-width:1024px) 58vw, 100vw" alt="Fachada com três grandes painéis em degradê azul e vermelho com as mensagens Onde a gestão começa, Gestão inteligente, decisões conscientes e Onde o número se torna decisão" width="1400" height="823" loading="lazy" decoding="async" style="object-position:50% 50%">
+          </div>
+          <figcaption class="s04-fig__cap">Referência conceitual, não&nbsp;é projeto&nbsp;aprovado</figcaption>
+        </figure>
+      </div>
+    </article>
+  </div>
+
+  <div class="s04-close">
+    <img class="s04-close__mark" src="assets/viva/simbolo-cinza.webp" alt="" width="354" height="382" loading="lazy" decoding="async">
+    <p class="s04-close__title" data-reveal="mask"><b>VIVA.</b> A&nbsp;escolha é&nbsp;sua.</p>
+    <p class="s04-note" data-reveal data-reveal-delay="120">A&nbsp;narrativa e&nbsp;os&nbsp;elementos apresentados nesta seção representam uma&nbsp;direção inicial, que&nbsp;será desenvolvida e&nbsp;validada durante a&nbsp;primeira etapa do&nbsp;projeto.</p>
+  </div>
+  <img class="s04-wm" src="assets/pixel/icone-white.svg" alt="" width="64" height="69" loading="lazy" decoding="async">
+</div>
+</section>
+
+<section id="s05" class="sec" data-theme="light" aria-labelledby="s05-title">
+<div class="sec__inner">
+  <header class="s05-head">
+    <span class="sec__num" data-reveal>05</span>
+    <p class="eyebrow" data-reveal>Escopo do&nbsp;projeto</p>
+    <h2 id="s05-title" class="title" data-reveal="mask">O&nbsp;que&nbsp;vamos desenvolver.</h2>
+    <div class="s05-intro">
+      <p class="lede" data-reveal>O&nbsp;projeto será dividido em&nbsp;quatro etapas, acompanhadas pela direção criativa da&nbsp;Pixel Rain&nbsp;Studio.</p>
+    </div>
+  </header>
+
+  <div class="s05-list" data-reveal>
+    <div class="acc s05-step" data-acc>
+      <h3 class="acc__h"><button class="acc__btn s05-btn" type="button" aria-expanded="false" aria-controls="s05-e01-panel" id="s05-e01-btn">
+        <span class="s05-btn__num" aria-hidden="true">01</span>
+        <span class="s05-btn__txt"><span class="sr-only">Etapa 01: </span><span class="s05-btn__title">Estratégia e&nbsp;direção criativa</span></span>
+        <span class="acc__icon" aria-hidden="true"></span>
+      </button></h3>
+      <div class="acc__panel" id="s05-e01-panel" role="region" aria-labelledby="s05-e01-btn" hidden><div class="acc__inner"><div class="s05-body">
+        <p class="s05-desc">Definição do&nbsp;caminho estratégico do&nbsp;lançamento. Vamos estruturar a&nbsp;narrativa, organizar a&nbsp;comunicação e&nbsp;idealizar a&nbsp;experiência que&nbsp;queremos proporcionar aos&nbsp;empresários.</p>
+        <table class="deliv"><thead><tr><th scope="col">Entregável</th><th scope="col">Quantidade</th></tr></thead><tbody>
+          <tr><th scope="row" data-label="Entregável">Estratégia de&nbsp;lançamento</th><td data-label="Quantidade">1</td></tr>
+          <tr><th scope="row" data-label="Entregável">Conceito e&nbsp;narrativa do&nbsp;evento</th><td data-label="Quantidade">1</td></tr>
+          <tr><th scope="row" data-label="Entregável">Direcionamento da&nbsp;oferta comercial</th><td data-label="Quantidade">1</td></tr>
+          <tr><th scope="row" data-label="Entregável">Estruturação do&nbsp;funil de&nbsp;lançamento</th><td data-label="Quantidade">1</td></tr>
+          <tr><th scope="row" data-label="Entregável">Idealização da&nbsp;experiência presencial</th><td data-label="Quantidade">1</td></tr>
+          <tr><th scope="row" data-label="Entregável">Planejamento da&nbsp;comunicação</th><td data-label="Quantidade">1</td></tr>
+        </tbody></table>
+        <p class="s05-result"><strong>Resultado desta etapa:</strong> direcionamento estratégico definido, permitindo que&nbsp;o&nbsp;VIVA avance na&nbsp;organização do&nbsp;evento, na&nbsp;escolha do&nbsp;espaço e&nbsp;no&nbsp;planejamento dos&nbsp;fornecedores.</p>
+      </div></div></div>
+    </div>
+    <div class="acc s05-step" data-acc>
+      <h3 class="acc__h"><button class="acc__btn s05-btn" type="button" aria-expanded="false" aria-controls="s05-e02-panel" id="s05-e02-btn">
+        <span class="s05-btn__num" aria-hidden="true">02</span>
+        <span class="s05-btn__txt"><span class="sr-only">Etapa 02: </span><span class="s05-btn__title">Campanha de&nbsp;lançamento</span></span>
+        <span class="acc__icon" aria-hidden="true"></span>
+      </button></h3>
+      <div class="acc__panel" id="s05-e02-panel" role="region" aria-labelledby="s05-e02-btn" hidden><div class="acc__inner"><div class="s05-body">
+        <p class="s05-desc">Desenvolvimento da&nbsp;comunicação que&nbsp;antecede o&nbsp;evento, aproveitando toda a&nbsp;identidade visual e&nbsp;o&nbsp;posicionamento já construídos para&nbsp;o&nbsp;VIVA.</p>
+        <table class="deliv"><thead><tr><th scope="col">Entregável</th><th scope="col">Quantidade</th></tr></thead><tbody>
+          <tr><th scope="row" data-label="Entregável">Landing page de&nbsp;lançamento e&nbsp;confirmação de&nbsp;presença</th><td data-label="Quantidade">1</td></tr>
+          <tr><th scope="row" data-label="Entregável">Chamada de&nbsp;lançamento no&nbsp;site do&nbsp;VIVA</th><td data-label="Quantidade">1</td></tr>
+          <tr><th scope="row" data-label="Entregável">Convite digital</th><td data-label="Quantidade">1</td></tr>
+          <tr><th scope="row" data-label="Entregável">Criativos de&nbsp;divulgação</th><td data-label="Quantidade">Até 8</td></tr>
+          <tr><th scope="row" data-label="Entregável">Roteiros para&nbsp;vídeos</th><td data-label="Quantidade">Até 3</td></tr>
+          <tr><th scope="row" data-label="Entregável">Mensagens de&nbsp;convite, confirmação e&nbsp;lembretes</th><td data-label="Quantidade">Até 5</td></tr>
+          <tr><th scope="row" data-label="Entregável">Material digital de&nbsp;apoio comercial</th><td data-label="Quantidade">1</td></tr>
+        </tbody></table>
+        <p class="s05-result"><strong>Resultado desta etapa:</strong> campanha estruturada para&nbsp;apresentar o&nbsp;lançamento, despertar interesse e&nbsp;apoiar a&nbsp;confirmação dos&nbsp;convidados.</p>
+      </div></div></div>
+    </div>
+    <div class="acc s05-step" data-acc>
+      <h3 class="acc__h"><button class="acc__btn s05-btn" type="button" aria-expanded="false" aria-controls="s05-e03-panel" id="s05-e03-btn">
+        <span class="s05-btn__num" aria-hidden="true">03</span>
+        <span class="s05-btn__txt"><span class="sr-only">Etapa 03: </span><span class="s05-btn__title">Experiência do&nbsp;evento</span></span>
+        <span class="acc__icon" aria-hidden="true"></span>
+      </button></h3>
+      <div class="acc__panel" id="s05-e03-panel" role="region" aria-labelledby="s05-e03-btn" hidden><div class="acc__inner"><div class="s05-body">
+        <p class="s05-desc">Materialização da&nbsp;marca no&nbsp;ambiente físico. Vamos utilizar o&nbsp;universo visual do&nbsp;VIVA para&nbsp;construir uma&nbsp;experiência coerente com&nbsp;a&nbsp;mensagem e&nbsp;os&nbsp;objetivos do&nbsp;encontro.</p>
+        <table class="deliv"><thead><tr><th scope="col">Entregável</th><th scope="col">Quantidade</th></tr></thead><tbody>
+          <tr><th scope="row" data-label="Entregável">Direção visual e&nbsp;conceitual do&nbsp;ambiente</th><td data-label="Quantidade">1</td></tr>
+          <tr><th scope="row" data-label="Entregável">Artes para&nbsp;totens e&nbsp;pontos de&nbsp;provocação</th><td data-label="Quantidade">Até 6</td></tr>
+          <tr><th scope="row" data-label="Entregável">Backdrop</th><td data-label="Quantidade">1</td></tr>
+          <tr><th scope="row" data-label="Entregável">Banners e&nbsp;faixas</th><td data-label="Quantidade">Até 3</td></tr>
+          <tr><th scope="row" data-label="Entregável">Outdoor</th><td data-label="Quantidade">1</td></tr>
+          <tr><th scope="row" data-label="Entregável">Espaço instagramável</th><td data-label="Quantidade">1</td></tr>
+          <tr><th scope="row" data-label="Entregável">Credencial</th><td data-label="Quantidade">1 modelo</td></tr>
+          <tr><th scope="row" data-label="Entregável">Ecobag</th><td data-label="Quantidade">1 modelo</td></tr>
+          <tr><th scope="row" data-label="Entregável">Caneta personalizada</th><td data-label="Quantidade">1 modelo</td></tr>
+          <tr><th scope="row" data-label="Entregável">Apresentação principal do&nbsp;evento</th><td data-label="Quantidade">Até 30 slides</td></tr>
+          <tr><th scope="row" data-label="Entregável">Animações para&nbsp;telão</th><td data-label="Quantidade">Até 2</td></tr>
+          <tr><th scope="row" data-label="Entregável">Material de&nbsp;apoio ao&nbsp;exercício de&nbsp;decisão</th><td data-label="Quantidade">1 modelo</td></tr>
+          <tr><th scope="row" data-label="Entregável">Material de&nbsp;adesão comercial</th><td data-label="Quantidade">1 modelo</td></tr>
+        </tbody></table>
+        <p class="s05-result"><strong>Resultado desta etapa:</strong> experiência visual estruturada e&nbsp;materiais preparados para&nbsp;implementação pelos fornecedores e&nbsp;pela equipe responsável pelo&nbsp;evento.</p>
+      </div></div></div>
+    </div>
+    <div class="acc s05-step" data-acc>
+      <h3 class="acc__h"><button class="acc__btn s05-btn" type="button" aria-expanded="false" aria-controls="s05-e04-panel" id="s05-e04-btn">
+        <span class="s05-btn__num" aria-hidden="true">04</span>
+        <span class="s05-btn__txt"><span class="sr-only">Etapa 04: </span><span class="s05-btn__title">Continuidade pós-lançamento</span></span>
+        <span class="acc__icon" aria-hidden="true"></span>
+      </button></h3>
+      <div class="acc__panel" id="s05-e04-panel" role="region" aria-labelledby="s05-e04-btn" hidden><div class="acc__inner"><div class="s05-body">
+        <p class="s05-desc">Preparação dos&nbsp;materiais que&nbsp;apoiarão a&nbsp;comunicação após o&nbsp;encontro e&nbsp;a&nbsp;continuidade das&nbsp;oportunidades comerciais geradas pelo&nbsp;lançamento.</p>
+        <table class="deliv"><thead><tr><th scope="col">Entregável</th><th scope="col">Quantidade</th></tr></thead><tbody>
+          <tr><th scope="row" data-label="Entregável">Templates para&nbsp;cobertura e&nbsp;divulgação digital</th><td data-label="Quantidade">Até 3</td></tr>
+          <tr><th scope="row" data-label="Entregável">Material de&nbsp;agradecimento</th><td data-label="Quantidade">1</td></tr>
+          <tr><th scope="row" data-label="Entregável">Mensagens de&nbsp;acompanhamento comercial</th><td data-label="Quantidade">Até 3</td></tr>
+          <tr><th scope="row" data-label="Entregável">Reunião de&nbsp;avaliação estratégica</th><td data-label="Quantidade">1</td></tr>
+        </tbody></table>
+        <p class="s05-result"><strong>Resultado desta etapa:</strong> materiais organizados para&nbsp;apoiar a&nbsp;continuidade comercial do&nbsp;VIVA e&nbsp;direcionar seus próximos&nbsp;movimentos.</p>
+      </div></div></div>
+    </div>
+  </div>
+
+  <p class="s05-note" data-reveal>Demandas que&nbsp;ampliem significativamente o&nbsp;escopo serão avaliadas e&nbsp;orçadas separadamente, mediante aprovação prévia.</p>
+
+  <div class="acc s05-more" data-acc data-reveal>
+    <h3 class="acc__h"><button class="acc__btn s05-more__btn" type="button" aria-expanded="false" aria-controls="s05-more-panel" id="s05-more-btn">
+      <span class="s05-more__title">Flexibilidade dos&nbsp;entregáveis</span>
+      <span class="acc__icon" aria-hidden="true"></span>
+    </button></h3>
+    <div class="acc__panel" id="s05-more-panel" role="region" aria-labelledby="s05-more-btn" hidden><div class="acc__inner"><div class="s05-more__body">
+      <p>Cada etapa contempla entregas específicas que, juntas, constroem a&nbsp;experiência completa do&nbsp;lançamento.</p>
+      <p>As&nbsp;peças e&nbsp;quantidades apresentadas consideram uma&nbsp;estimativa inicial para&nbsp;um&nbsp;evento de&nbsp;80 a&nbsp;100&nbsp;participantes.</p>
+      <p>Após a&nbsp;definição do&nbsp;espaço, da&nbsp;estrutura e&nbsp;das&nbsp;necessidades do&nbsp;encontro, os&nbsp;entregáveis poderão ser reorganizados ou&nbsp;substituídos de&nbsp;comum acordo, desde que&nbsp;seja preservada uma&nbsp;dimensão equivalente de&nbsp;trabalho.</p>
+      <p>Assim, conseguimos direcionar a&nbsp;produção para&nbsp;os&nbsp;materiais que&nbsp;realmente farão sentido na&nbsp;experiência do&nbsp;VIVA.</p>
+    </div></div></div>
+  </div>
+</div>
+</section>
+
+<section id="s06" class="sec sec--alt" data-theme="light" aria-labelledby="s06-title">
+<div class="sec__inner s06">
+  <span class="sec__num" data-reveal>06</span>
+  <p class="eyebrow" data-reveal>Ciclo de&nbsp;desenvolvimento</p>
+  <h2 id="s06-title" class="title" data-reveal="mask">Do&nbsp;planejamento à&nbsp;realização do&nbsp;lançamento.</h2>
+
+  <div class="s06-span" data-reveal>
+    <p class="s06-span__text">Ciclo estimado: <b class="s06-span__num">8&nbsp;a&nbsp;10 semanas.</b></p>
+    <div class="s06-ruler" aria-hidden="true">
+      <span class="s06-ruler__bar"></span>
+      <ol class="s06-ruler__ticks">
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        <li class="is-open"></li><li class="is-open"></li>
+      </ol>
+    </div>
+  </div>
+
+  <ol class="s06-track" data-s06-track>
+    <li class="s06-step">
+      <span class="s06-dot" aria-hidden="true"></span>
+      <h3 class="s06-step__when">Dezembro de&nbsp;2026</h3>
+      <p class="s06-step__name">Estratégia e&nbsp;preparação</p>
+      <div class="acc s06-acc" data-acc>
+        <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="s06-p1" id="s06-b1"><span class="s06-acc__lbl">Ver detalhes</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+        <div class="acc__panel" id="s06-p1" role="region" aria-labelledby="s06-b1" hidden><div class="acc__inner">
+      <ul class="s06-list">
+        <li>Alinhamento inicial;</li>
+        <li>Conceito e&nbsp;narrativa;</li>
+        <li>Planejamento do&nbsp;lançamento;</li>
+        <li>Idealização do&nbsp;ambiente;</li>
+        <li>Direcionamento para&nbsp;escolha do&nbsp;local e&nbsp;organização da&nbsp;produção.</li>
+      </ul>
+        </div></div>
+      </div>
+    </li>
+    <li class="s06-step">
+      <span class="s06-dot" aria-hidden="true"></span>
+      <h3 class="s06-step__when">Janeiro de&nbsp;2027</h3>
+      <p class="s06-step__name">Campanha e&nbsp;materialização</p>
+      <div class="acc s06-acc" data-acc>
+        <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="s06-p2" id="s06-b2"><span class="s06-acc__lbl">Ver detalhes</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+        <div class="acc__panel" id="s06-p2" role="region" aria-labelledby="s06-b2" hidden><div class="acc__inner">
+      <ul class="s06-list">
+        <li>Desenvolvimento da&nbsp;página;</li>
+        <li>Comunicação com&nbsp;os&nbsp;convidados;</li>
+        <li>Produção dos&nbsp;materiais digitais;</li>
+        <li>Desenvolvimento dos&nbsp;materiais do&nbsp;evento;</li>
+        <li>Preparação da&nbsp;apresentação e&nbsp;dos&nbsp;materiais comerciais.</li>
+      </ul>
+        </div></div>
+      </div>
+    </li>
+    <li class="s06-step s06-step--event">
+      <span class="s06-dot s06-dot--event" aria-hidden="true"></span>
+      <h3 class="s06-step__when"><span class="s06-tbd">Data a&nbsp;definir</span></h3>
+      <p class="s06-step__name">Lançamento presencial</p>
+      <div class="acc s06-acc" data-acc>
+        <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="s06-p3" id="s06-b3"><span class="s06-acc__lbl">Ver detalhes</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+        <div class="acc__panel" id="s06-p3" role="region" aria-labelledby="s06-b3" hidden><div class="acc__inner">
+      <p class="s06-step__text">Realização do&nbsp;primeiro encontro de&nbsp;apresentação comercial do&nbsp;VIVA.</p>
+        </div></div>
+      </div>
+    </li>
+    <li class="s06-step">
+      <span class="s06-dot" aria-hidden="true"></span>
+      <h3 class="s06-step__when">Após o&nbsp;evento</h3>
+      <p class="s06-step__name">Continuidade</p>
+      <div class="acc s06-acc" data-acc>
+        <h4 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="s06-p4" id="s06-b4"><span class="s06-acc__lbl">Ver detalhes</span><span class="acc__icon" aria-hidden="true"></span></button></h4>
+        <div class="acc__panel" id="s06-p4" role="region" aria-labelledby="s06-b4" hidden><div class="acc__inner">
+      <ul class="s06-list">
+        <li>Materiais de&nbsp;agradecimento;</li>
+        <li>Comunicação pós-evento;</li>
+        <li>Apoio à&nbsp;continuidade comercial;</li>
+        <li>Reunião de&nbsp;avaliação e&nbsp;próximos&nbsp;passos.</li>
+      </ul>
+        </div></div>
+      </div>
+    </li>
+  </ol>
+
+  <p class="s06-note body" data-reveal>O&nbsp;cronograma definitivo será organizado após a&nbsp;contratação, considerando a&nbsp;data do&nbsp;evento, a&nbsp;disponibilidade das&nbsp;equipes, o&nbsp;período de&nbsp;recesso, os&nbsp;prazos dos&nbsp;fornecedores e&nbsp;as&nbsp;aprovações necessárias.</p>
+</div>
+</section>
+
+<section id="s07" class="sec" data-theme="light" aria-labelledby="s07-title">
+<div class="sec__inner s07">
+  <header class="s07-head">
+    <span class="sec__num" data-reveal>07</span>
+    <p class="eyebrow" data-reveal>Investimento</p>
+    <h2 id="s07-title" class="title" data-reveal="mask"><span class="sr-only">07. Investimento. </span><b>Uma&nbsp;nova etapa do&nbsp;VIVA.</b></h2>
+  </header>
+
+  <div class="s07-price" data-reveal>
+    <p class="s07-price__label eyebrow">PROJETO COMPLETO DE&nbsp;LANÇAMENTO</p>
+    <p class="s07-price__value" aria-label="R$ 12.000,00"><span class="s07-price__cur" aria-hidden="true">R$</span><span class="s07-price__num" aria-hidden="true">12.000,00</span></p>
+    <p class="s07-price__terms">3 parcelas de&nbsp;R$&nbsp;4.000,00</p>
+    <ol class="s07-inst">
+      <li class="s07-inst__item"><span class="eyebrow">Contratação</span><span class="s07-inst__t">1ª parcela</span></li>
+      <li class="s07-inst__item"><span class="eyebrow">Após 30 dias</span><span class="s07-inst__t">2ª parcela</span></li>
+      <li class="s07-inst__item"><span class="eyebrow">Após 60 dias</span><span class="s07-inst__t">3ª parcela</span></li>
+    </ol>
+  </div>
+
+  <div class="s07-cta" data-reveal>
+    <a id="s07-cta" class="btn btn--primary s07-btn" aria-disabled="true" aria-describedby="s07-ph">
+      <span>Vamos iniciar o&nbsp;projeto</span>
+      <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </a>
+    <p id="s07-ph" class="s07-ph" hidden><span class="s07-ph__tag">PLACEHOLDER · número do&nbsp;WhatsApp a&nbsp;definir em&nbsp;src/config.js</span></p>
+  </div>
+
+  <div class="s07-incl" data-reveal>
+    <h3 class="s07-incl__h">O&nbsp;investimento contempla:</h3>
+    <ul class="s07-incl__list">
+      <li>As&nbsp;quatro etapas do&nbsp;projeto;</li>
+      <li>Direção criativa durante todo o&nbsp;ciclo;</li>
+      <li>Desenvolvimento dos&nbsp;materiais previstos;</li>
+      <li>Até duas rodadas de&nbsp;ajustes consolidados por&nbsp;etapa;</li>
+      <li>Organização e&nbsp;entrega dos&nbsp;arquivos;</li>
+      <li>Orientação visual aos fornecedores envolvidos.</li>
+    </ul>
+  </div>
+
+  <p class="s07-pontual" data-reveal>Contratação pontual, com&nbsp;início, desenvolvimento e&nbsp;conclusão definidos, sem compromisso de&nbsp;mensalidade ou&nbsp;renovação&nbsp;automática.</p>
+  <p class="s07-fis" data-reveal>Não. Custos com&nbsp;impressão, fabricação, montagem, ambientação física, mobiliário, iluminação, locação, equipamentos, brindes e&nbsp;operação presencial serão contratados separadamente pelo&nbsp;VIVA.</p>
+
+  <div class="s07-cons" data-reveal>
+    <div class="acc" data-acc>
+      <h3 class="acc__h"><button class="acc__btn" type="button" aria-expanded="false" aria-controls="s07-cons-panel" id="s07-cons-btn"><span class="s07-q">Considerações sobre o&nbsp;projeto</span><span class="acc__icon" aria-hidden="true"></span></button></h3>
+      <div class="acc__panel" id="s07-cons-panel" role="region" aria-labelledby="s07-cons-btn" hidden><div class="acc__inner">
+        <p class="s07-lede">Aproveitando toda a&nbsp;estrutura estratégica e&nbsp;visual que&nbsp;já desenvolvemos juntos, concentramos o&nbsp;investimento na&nbsp;preparação do&nbsp;produto para&nbsp;sua entrada no&nbsp;mercado e&nbsp;na&nbsp;construção da&nbsp;experiência de&nbsp;lançamento.</p>
+        <ul class="s07-parc">
+          <li><strong>1ª parcela — R$&nbsp;4.000</strong> Na&nbsp;contratação e&nbsp;início do&nbsp;projeto.</li>
+          <li><strong>2ª parcela — R$&nbsp;4.000</strong> Após 30 dias, conforme cronograma acordado.</li>
+          <li><strong>3ª parcela — R$&nbsp;4.000</strong> Após 60 dias, conforme cronograma acordado.</li>
+        </ul>
+        <div class="s07-qa">
+          <h4 class="s07-qa__q">O&nbsp;que&nbsp;está contemplado no&nbsp;investimento?</h4>
+          <p>Todo o&nbsp;trabalho estratégico e&nbsp;criativo previsto nesta proposta, incluindo planejamento, textos, design, desenvolvimento da&nbsp;landing page, animações previstas e&nbsp;preparação dos&nbsp;arquivos digitais e&nbsp;gráficos.</p>
+        </div>
+        <div class="s07-qa">
+          <h4 class="s07-qa__q">O&nbsp;investimento inclui a&nbsp;produção física do&nbsp;evento?</h4>
+          <p>Não. Custos com&nbsp;impressão, fabricação, montagem, ambientação física, mobiliário, iluminação, locação, equipamentos, brindes e&nbsp;operação presencial serão contratados separadamente pelo VIVA.</p>
+          <p>A&nbsp;Pixel Rain será responsável pela idealização visual e&nbsp;preparação das&nbsp;artes previstas no&nbsp;escopo.</p>
+        </div>
+        <div class="s07-qa">
+          <h4 class="s07-qa__q">A&nbsp;cobertura do&nbsp;evento está incluída?</h4>
+          <p>O&nbsp;projeto contempla a&nbsp;criação dos&nbsp;templates e&nbsp;materiais visuais de&nbsp;apoio à&nbsp;cobertura. Filmagem, fotografia, edição audiovisual, transmissão ao&nbsp;vivo e&nbsp;publicação operacional nas&nbsp;redes sociais não&nbsp;estão inclusas.</p>
+        </div>
+        <div class="s07-qa">
+          <h4 class="s07-qa__q">O&nbsp;projeto contempla tráfego pago?</h4>
+          <p>A&nbsp;campanha será desenvolvida considerando os&nbsp;canais de&nbsp;comunicação definidos para&nbsp;o&nbsp;lançamento. Caso seja necessário investir em&nbsp;mídia paga, sua gestão e&nbsp;verba serão avaliadas separadamente.</p>
+        </div>
+        <div class="s07-qa">
+          <h4 class="s07-qa__q">Como funcionará a&nbsp;demonstração dos&nbsp;indicadores?</h4>
+          <p>A&nbsp;Pixel Rain desenvolverá a&nbsp;comunicação e&nbsp;os&nbsp;materiais visuais de&nbsp;apoio à&nbsp;experiência. A&nbsp;disponibilização dos&nbsp;dados, dos&nbsp;acessos individuais, dos&nbsp;equipamentos e&nbsp;das&nbsp;funcionalidades do&nbsp;sistema será responsabilidade da&nbsp;equipe do&nbsp;VIVA.</p>
+          <p>O&nbsp;formato escolhido deverá preservar a&nbsp;confidencialidade das&nbsp;informações de&nbsp;cada empresa.</p>
+        </div>
+        <div class="s07-qa">
+          <h4 class="s07-qa__q">Quem será responsável pelas informações comerciais?</h4>
+          <p>A&nbsp;definição final dos&nbsp;preços, condições de&nbsp;adesão, validação técnica, liberação jurídica da&nbsp;marca, relacionamento com&nbsp;os&nbsp;convidados e&nbsp;condução das&nbsp;negociações comerciais será de&nbsp;responsabilidade do&nbsp;VIVA, com&nbsp;apoio estratégico e&nbsp;criativo da&nbsp;Pixel Rain dentro do&nbsp;escopo contratado.</p>
+        </div>
+        <div class="s07-qa">
+          <h4 class="s07-qa__q">Como funcionarão as&nbsp;aprovações?</h4>
+          <p>As&nbsp;etapas serão apresentadas para&nbsp;aprovação de&nbsp;um&nbsp;responsável definido pelo VIVA. O&nbsp;cronograma dependerá do&nbsp;recebimento das&nbsp;informações e&nbsp;dos&nbsp;retornos necessários para&nbsp;o&nbsp;avanço do&nbsp;projeto.</p>
+        </div>
+        <p>Hospedagem, licenças, novas funcionalidades do&nbsp;sistema, integrações complexas e&nbsp;serviços não&nbsp;previstos nesta proposta serão avaliados separadamente, caso necessários.</p>
+      </div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="s08" class="sec" data-theme="dark" aria-labelledby="s08-title">
+<div class="s08-atmos" aria-hidden="true">
+  <img class="s08-atmos__glow" src="assets/viva/degrade.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+  <img class="s08-atmos__sym" src="assets/viva/simbolo-cinza.webp" alt="" width="354" height="382" loading="lazy" decoding="async">
+</div>
+<div class="sec__inner s08-grid">
+  <header class="s08-head">
+    <span class="sec__num" data-reveal>08</span>
+    <h2 id="s08-title" class="title title--h1 s08-title" data-reveal="up">Vamos construir o&nbsp;próximo movimento do&nbsp;VIVA?</h2>
+  </header>
+
+  <div class="s08-body">
+    <p class="body s08-p" data-reveal>Participamos da&nbsp;construção do&nbsp;VIVA desde sua estruturação inicial. Conhecemos o&nbsp;produto, sua proposta e&nbsp;a&nbsp;visão que&nbsp;existe por&nbsp;trás&nbsp;dele.</p>
+    <p class="body s08-p" data-reveal data-reveal-delay="80">Agora, vamos transformar tudo isso em&nbsp;uma&nbsp;experiência que&nbsp;permita ao&nbsp;mercado conhecer o&nbsp;VIVA e&nbsp;compreender como ele pode fazer parte das&nbsp;decisões de&nbsp;uma&nbsp;empresa.</p>
+    <p class="lede s08-close" data-reveal data-reveal-delay="160"><strong>Estamos preparados para&nbsp;iniciar essa nova etapa&nbsp;juntos.</strong></p>
+
+    <div class="s08-cta" data-reveal data-reveal-delay="240">
+      <a id="s08-cta" class="btn btn--primary s08-btn" aria-disabled="true" aria-describedby="s08-ph">
+        <span>Vamos iniciar o&nbsp;projeto</span>
+        <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
+      <p id="s08-ph" class="s08-ph" hidden><span class="s08-ph__tag">PLACEHOLDER · número do&nbsp;WhatsApp a&nbsp;definir em&nbsp;src/config.js</span></p>
+    </div>
+  </div>
+
+  <footer class="s08-sign" data-reveal data-reveal-delay="320">
+    <img class="s08-sign__logo" src="assets/pixel/logo-white.webp" width="1800" height="229" alt="Pixel Rain Studio" loading="lazy" decoding="async">
+    <div class="s08-sign__who">
+      <p class="s08-sign__name">Nil</p>
+      <p class="s08-sign__role">Direção Criativa</p>
+      <p class="s08-sign__studio">Pixel Rain Studio</p>
+    </div>
+  </footer>
+</div>
+</section>
+</main>
+<footer class="ftr" data-theme="dark">
+  <div class="container ftr__in">
+    <p class="ftr__sig"><span class="nowrap">Pixel Rain Studio</span> · <span class="nowrap">Proposta comercial</span> · <span class="nowrap">Dezembro 2026</span></p>
+  </div>
+</footer>
+<script>
+/* config */
+/* Configuração da proposta. Edite só aqui. */
+window.PROPOSTA = {
+  whatsappNumber: "5519993977519" /* PLACEHOLDER: número do WhatsApp da Pixel Rain, só dígitos com DDI, ex.: 5521999999999 */,
+  whatsappMessage: "Oi, Nil! Analisei a proposta do lançamento do VIVA e quero alinhar os próximos passos.",
+  /* helper: URL do WhatsApp ou null se o número ainda não foi definido */
+  whatsappUrl: function () {
+    var n = String(this.whatsappNumber || "").replace(/\D/g, "");
+    return n ? "https://wa.me/" + n + "?text=" + encodeURIComponent(this.whatsappMessage) : null;
+  }
+};
+
+/* shared */
+/* shared.js — reveal, header/tema, menu mobile, progresso, âncoras, acordeão. NÃO EDITAR por seção.
+   API: window.PR = { reduced, initReveal(root), revealAll(), initAcc(root), toggleAcc(item, open), refresh() } */
+(function () {
+  "use strict";
+  var doc = document, root = doc.documentElement;
+  var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  var PR = (window.PR = { reduced: mq.matches });
+  if (mq.addEventListener) mq.addEventListener("change", function (e) { PR.reduced = e.matches; });
+  function $(s, r) { return (r || doc).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); }
+
+  /* ---------- Reveal */
+  var io = null;
+  function showEl(el) {
+    if (el.classList.contains("is-in")) return;
+    el.classList.add("is-in");
+    var d = parseFloat(el.style.getPropertyValue("--reveal-delay")) || 0;
+    if (d) setTimeout(function () { el.style.setProperty("--reveal-delay", "0ms"); }, d + 1100); /* não atrasar hovers depois */
+  }
+  PR.initReveal = function (scope) {
+    scope = scope || doc;
+    $$("[data-reveal-stagger]", scope).forEach(function (p) {
+      var step = parseInt(p.getAttribute("data-reveal-stagger"), 10) || 90;
+      Array.prototype.forEach.call(p.children, function (c, i) {
+        if (!c.hasAttribute("data-reveal")) c.setAttribute("data-reveal", p.getAttribute("data-reveal-child") || "up");
+        if (!c.hasAttribute("data-reveal-delay")) c.setAttribute("data-reveal-delay", String(i * step));
+      });
+    });
+    var els = $$("[data-reveal]:not(.is-in)", scope);
+    els.forEach(function (el) {
+      var d = parseInt(el.getAttribute("data-reveal-delay"), 10);
+      if (d) el.style.setProperty("--reveal-delay", d + "ms");
+    });
+    if (PR.reduced || !("IntersectionObserver" in window)) { els.forEach(showEl); return; }
+    if (!io) io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { showEl(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    els.forEach(function (el) {
+      /* mask: o clip-path do próprio alvo zera a interseção do IO -> checagem geométrica por rolagem */
+      if (el.getAttribute("data-reveal") === "mask") { maskPending.push(el); } else io.observe(el);
+    });
+    if (maskPending.length) { bindMask(); checkMask(); }
+  };
+  var maskPending = [], maskBound = false;
+  function checkMask() {
+    var vh = window.innerHeight || root.clientHeight;
+    maskPending = maskPending.filter(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.bottom < 0 && r.top < 0 && window.scrollY > 0) { showEl(el); return false; } /* já passou (salto de âncora) */
+      if (r.height === 0 && r.width === 0) return true;
+      if (r.top + Math.min(r.height, vh) * 0.12 < vh * 0.94 && r.bottom > 0) { showEl(el); return false; }
+      return true;
+    });
+  }
+  function bindMask() {
+    if (maskBound) return; maskBound = true;
+    var t = false;
+    function r() { if (!t) { t = true; requestAnimationFrame(function () { t = false; checkMask(); }); } }
+    window.addEventListener("scroll", r, { passive: true });
+    window.addEventListener("resize", r);
+    window.addEventListener("load", r);
+  }
+  PR.revealAll = function () { $$("[data-reveal]").forEach(showEl); };
+
+  /* ---------- Acordeão */
+  PR.toggleAcc = function (item, open) {
+    var btn = $(".acc__btn", item); if (!btn) return;
+    if (typeof open !== "boolean") open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    item.classList.toggle("is-open", open);
+    item.dispatchEvent(new CustomEvent("acc:toggle", { bubbles: true, detail: { open: open } }));
+  };
+  PR.initAcc = function (scope) {
+    $$(".acc", scope || doc).forEach(function (item) {
+      if (item.__accInit) return; item.__accInit = true;
+      var btn = $(".acc__btn", item), panel = $(".acc__panel", item); if (!btn || !panel) return;
+      panel.removeAttribute("hidden"); /* a animação usa grid-template-rows; a visibilidade fica no CSS */
+      var open = btn.getAttribute("aria-expanded") === "true";
+      item.classList.toggle("is-open", open);
+      btn.addEventListener("click", function () { PR.toggleAcc(item); });
+    });
+  };
+
+  /* ---------- Header: tema, ativo, progresso, menu */
+  var hdr = $(".hdr"), sections = $$(".sec"), links = $$(".hdr__link"), toggle = $(".hdr__toggle");
+  var ticking = false;
+  function themeBlocks() { return sections.concat($$(".ftr")); }
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight, y = hdr ? hdr.offsetHeight / 2 : 0, blocks = themeBlocks(), theme = null, current = null, probe = vh * 0.38;
+    blocks.forEach(function (s) {
+      var r = s.getBoundingClientRect();
+      if (r.top <= y && r.bottom > y) theme = s.getAttribute("data-theme") || "light";
+      if (s.id && r.top <= probe && r.bottom > probe) current = s.id;
+    });
+    if (hdr && theme && hdr.getAttribute("data-theme") !== theme) hdr.setAttribute("data-theme", theme);
+    links.forEach(function (a) {
+      if (a.getAttribute("data-nav") === current) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+    var max = Math.max(1, root.scrollHeight - vh);
+    var bar = hdr && hdr.querySelector(".hdr__progress span");
+    if (bar) bar.style.transform = "scaleX(" + Math.min(1, Math.max(0, window.scrollY / max)).toFixed(3) + ")";
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  PR.refresh = function () { sections = $$(".sec"); update(); };
+
+  function setMenu(open, refocus) {
+    if (!hdr || !toggle) return;
+    hdr.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    if (!open && refocus) toggle.focus();
+  }
+
+  /* ---------- Âncoras suaves */
+  function goTo(id, push) {
+    var t = doc.getElementById(id); if (!t) return false;
+    t.scrollIntoView({ behavior: PR.reduced ? "auto" : "smooth", block: "start" });
+    if (push && history.replaceState) history.replaceState(null, "", "#" + id);
+    if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1");
+    t.focus({ preventScroll: true });
+    return true;
+  }
+
+  function init() {
+    PR.initReveal(); PR.initAcc();
+    if (toggle) {
+      toggle.addEventListener("click", function () { setMenu(!hdr.classList.contains("is-open")); });
+      doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && hdr.classList.contains("is-open")) setMenu(false, true); });
+      doc.addEventListener("click", function (e) { if (hdr.classList.contains("is-open") && !hdr.contains(e.target)) setMenu(false); });
+      hdr.addEventListener("focusout", function (e) { if (hdr.classList.contains("is-open") && e.relatedTarget && !hdr.contains(e.relatedTarget)) setMenu(false); });
+      window.addEventListener("resize", function () { if (window.innerWidth >= 1180) setMenu(false); });
+    }
+    doc.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+      var id = a.getAttribute("href").slice(1); if (!id) return;
+      if (goTo(id, true)) { e.preventDefault(); if (hdr) setMenu(false); }
+    });
+    window.addEventListener("scroll", req, { passive: true });
+    window.addEventListener("resize", req);
+    window.addEventListener("load", req);
+    update();
+    if (location.hash.length > 1) setTimeout(function () { goTo(location.hash.slice(1), false); }, 60);
+  }
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init); else init();
+})();
+
+/* s01 */
+try { (function () {
+// S01: sem JS extra. A rolagem do CTA para #s02 (suave, instantanea em reduced motion) vem de shared.js.
+
+})(); } catch (e) { if (window.console) console.error("s01", e); }
+/* s03 */
+try { (function () {
+/* s03: a cascata do funil usa o reveal compartilhado (.is-in no li) e CSS de transform/opacity.
+   Reduced motion e ausencia de JS mostram tudo estatico. */
+
+})(); } catch (e) { if (window.console) console.error("s03", e); }
+/* s04 */
+try { (function () {
+// s04: parallax do tunel por scroll so em desktop com ponteiro fino (>=1024px). Celular/tablet e reduced motion: estatico, zero trabalho no scroll.
+// Variaveis escopadas (--p no fundo, --flow no fluxo) para nao invalidar o estilo da secao inteira; escrita so quando o valor muda.
+var sec = document.getElementById("s04");
+if (sec) {
+  var bg = sec.querySelector(".s04-bg");
+  var flow = sec.querySelector(".s04-flow");
+  var mq = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
+  var reduced = (window.PR && window.PR.reduced) || mq("(prefers-reduced-motion: reduce)");
+  var rich = mq("(min-width: 1024px) and (hover: hover) and (pointer: fine)");
+  if (bg) bg.style.setProperty("--p", ".4");
+  if (flow) flow.style.setProperty("--flow", "1");
+  if (!reduced && rich && "IntersectionObserver" in window && bg) {
+    var ticking = false, active = false, lp = -1, lf = -1;
+    var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+    var update = function () {
+      ticking = false;
+      var vh = window.innerHeight, r = sec.getBoundingClientRect();
+      var p = Math.round(clamp((vh - r.top) / (r.height + vh)) * 400) / 400;
+      if (p !== lp) { lp = p; bg.style.setProperty("--p", p); }
+      if (flow) {
+        var f = flow.getBoundingClientRect();
+        var v = Math.round(clamp((vh * 0.6 - f.top) / f.height) * 400) / 400;
+        if (v !== lf) { lf = v; flow.style.setProperty("--flow", v); }
+      }
+    };
+    var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    var on = function () { if (active) return; active = true; window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", onScroll); update(); };
+    var off = function () { if (!active) return; active = false; window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
+    new IntersectionObserver(function (e) { (e[0].isIntersecting ? on : off)(); }, { rootMargin: "100px 0px" }).observe(sec);
+  }
+}
+
+})(); } catch (e) { if (window.console) console.error("s04", e); }
+/* s06 */
+try { (function () {
+var sec = document.getElementById('s06');
+if (sec && !PR.reduced && 'IntersectionObserver' in window) {
+  var tl = sec.querySelector('[data-s06-track]');
+  var span = sec.querySelector('.s06-span');
+  var steps = [].slice.call(sec.querySelectorAll('.s06-step'));
+  var ticks = [].slice.call(sec.querySelectorAll('.s06-ruler__ticks li'));
+  var bar = sec.querySelector('.s06-ruler__bar');
+  tl.style.setProperty('--s06-p', 0);
+  bar.style.setProperty('--s06-p', 0);
+  bar.style.transition = 'transform 1.2s var(--ease-out)';
+  var st = document.createElement('style');
+  st.textContent = '#s06 .s06-track::before{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}';
+  document.head.appendChild(st);
+  steps.forEach(function (s) {
+    s.style.setProperty('--s06-o', 0);
+    s.style.setProperty('--s06-y', '16px');
+    s.style.transition = 'opacity .6s var(--ease-out), transform .6s var(--ease-out)';
+  });
+  ticks.forEach(function (t) {
+    t.style.setProperty('--s06-t', 0);
+    t.style.transition = 'opacity .4s var(--ease-out)';
+  });
+  var played = false;
+  var run = function () {
+    if (played) return;
+    played = true;
+    bar.style.setProperty('--s06-p', 1);
+    ticks.forEach(function (t, i) { setTimeout(function () { t.style.setProperty('--s06-t', 1); }, 120 * i); });
+    setTimeout(function () { tl.style.setProperty('--s06-p', 1); }, 500);
+    steps.forEach(function (s, i) {
+      setTimeout(function () { s.style.setProperty('--s06-o', 1); s.style.setProperty('--s06-y', '0px'); }, 700 + i * 350);
+    });
+  };
+  var io = new IntersectionObserver(function (e) {
+    if (e[0].isIntersecting) { run(); io.disconnect(); }
+  }, { threshold: 0.15 });
+  io.observe(span);
+  setTimeout(run, 8000);
+}
+
+})(); } catch (e) { if (window.console) console.error("s06", e); }
+/* s07 */
+try { (function () {
+/* s07 · CTA WhatsApp: abre wa.me em nova aba; sem número, estado placeholder identificado */
+var btn = document.getElementById("s07-cta");
+var ph = document.getElementById("s07-ph");
+if (btn) {
+  var url = window.PROPOSTA && typeof window.PROPOSTA.whatsappUrl === "function" ? window.PROPOSTA.whatsappUrl() : null;
+  if (url) {
+    btn.setAttribute("href", url);
+    btn.setAttribute("target", "_blank");
+    btn.setAttribute("rel", "noopener");
+    btn.removeAttribute("aria-describedby");
+    btn.removeAttribute("aria-disabled");
+    if (ph) ph.remove();
+  } else {
+    btn.removeAttribute("href");
+    btn.removeAttribute("target");
+    btn.setAttribute("role", "link");
+    btn.setAttribute("aria-disabled", "true");
+    btn.setAttribute("tabindex", "0");
+    if (ph) ph.hidden = false;
+    var stop = function (e) { e.preventDefault(); };
+    btn.addEventListener("click", stop);
+    btn.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") e.preventDefault(); });
+  }
+}
+
+})(); } catch (e) { if (window.console) console.error("s07", e); }
+/* s08 */
+try { (function () {
+/* s08 · CTA WhatsApp: abre wa.me em nova aba; sem número, estado placeholder identificado */
+var btn = document.getElementById("s08-cta");
+var ph = document.getElementById("s08-ph");
+if (btn) {
+  var url = window.PROPOSTA && typeof window.PROPOSTA.whatsappUrl === "function" ? window.PROPOSTA.whatsappUrl() : null;
+  if (url) {
+    btn.setAttribute("href", url);
+    btn.setAttribute("target", "_blank");
+    btn.setAttribute("rel", "noopener");
+    btn.removeAttribute("aria-describedby");
+    btn.removeAttribute("aria-disabled");
+    if (ph) ph.remove();
+  } else {
+    btn.removeAttribute("href");
+    btn.removeAttribute("target");
+    btn.setAttribute("role", "link");
+    btn.setAttribute("aria-disabled", "true");
+    btn.setAttribute("tabindex", "0");
+    if (ph) ph.hidden = false;
+    var stop = function (e) { e.preventDefault(); };
+    btn.addEventListener("click", stop);
+    btn.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") e.preventDefault(); });
+  }
+}
+
+})(); } catch (e) { if (window.console) console.error("s08", e); }
+</script>
+</body>
+</html>

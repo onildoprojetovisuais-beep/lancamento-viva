@@ -1,0 +1,4 @@
+dist-*/
+qa/shots/
+node_modules/
+.vercel/

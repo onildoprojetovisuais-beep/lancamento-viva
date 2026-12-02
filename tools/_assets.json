@@ -1,0 +1,167 @@
+[
+ {
+  "rel": "assets/fonts/inter-var.woff2",
+  "dim": "-",
+  "kb": "90.5"
+ },
+ {
+  "rel": "assets/fonts/rizoma-light.woff2",
+  "dim": "-",
+  "kb": "27.7"
+ },
+ {
+  "rel": "assets/fonts/rizoma-medium.woff2",
+  "dim": "-",
+  "kb": "27.9"
+ },
+ {
+  "rel": "assets/fonts/rizoma-regular.woff2",
+  "dim": "-",
+  "kb": "27.9"
+ },
+ {
+  "rel": "assets/pixel/icone-black.svg",
+  "dim": "viewBox 0 0 3228 3496",
+  "kb": "1.3"
+ },
+ {
+  "rel": "assets/pixel/icone-white.svg",
+  "dim": "viewBox 0 0 3228 3496",
+  "kb": "1.3"
+ },
+ {
+  "rel": "assets/pixel/logo-black.webp",
+  "dim": "1800x229 alpha",
+  "kb": "24.1"
+ },
+ {
+  "rel": "assets/pixel/logo-white.webp",
+  "dim": "1800x229 alpha",
+  "kb": "29.0"
+ },
+ {
+  "rel": "assets/viva/aplicacao-app-celular.webp",
+  "dim": "1600x941 alpha",
+  "kb": "56.1"
+ },
+ {
+  "rel": "assets/viva/aplicacao-caderno.webp",
+  "dim": "1600x941 alpha",
+  "kb": "132.6"
+ },
+ {
+  "rel": "assets/viva/aplicacao-caneca-credencial.webp",
+  "dim": "1600x941 alpha",
+  "kb": "42.4"
+ },
+ {
+  "rel": "assets/viva/aplicacao-cartao-visita.webp",
+  "dim": "1600x941 alpha",
+  "kb": "100.4"
+ },
+ {
+  "rel": "assets/viva/aplicacao-dashboard.webp",
+  "dim": "1600x941 alpha",
+  "kb": "54.3"
+ },
+ {
+  "rel": "assets/viva/aplicacao-ecobag.webp",
+  "dim": "1600x941 alpha",
+  "kb": "38.2"
+ },
+ {
+  "rel": "assets/viva/aplicacao-kit-brinde.webp",
+  "dim": "1600x941 alpha",
+  "kb": "41.4"
+ },
+ {
+  "rel": "assets/viva/aplicacao-papelaria.webp",
+  "dim": "1600x941 alpha",
+  "kb": "38.1"
+ },
+ {
+  "rel": "assets/viva/aplicacao-parede-pattern.webp",
+  "dim": "1600x941 alpha",
+  "kb": "24.1"
+ },
+ {
+  "rel": "assets/viva/aplicacao-placa-sala-totem.webp",
+  "dim": "1600x941 alpha",
+  "kb": "43.0"
+ },
+ {
+  "rel": "assets/viva/aplicacao-sala-reuniao.webp",
+  "dim": "1600x941 alpha",
+  "kb": "50.5"
+ },
+ {
+  "rel": "assets/viva/aplicacao-site-celular.webp",
+  "dim": "1600x941 alpha",
+  "kb": "95.6"
+ },
+ {
+  "rel": "assets/viva/degrade.webp",
+  "dim": "1672x941",
+  "kb": "10.6"
+ },
+ {
+  "rel": "assets/viva/logo-azul.webp",
+  "dim": "1051x382 alpha",
+  "kb": "5.5"
+ },
+ {
+  "rel": "assets/viva/logo-cinza.webp",
+  "dim": "1051x383 alpha",
+  "kb": "5.5"
+ },
+ {
+  "rel": "assets/viva/logo-vermelha-azul.webp",
+  "dim": "1051x383 alpha",
+  "kb": "5.6"
+ },
+ {
+  "rel": "assets/viva/logo-vermelha.webp",
+  "dim": "1051x383 alpha",
+  "kb": "5.6"
+ },
+ {
+  "rel": "assets/viva/logo.svg",
+  "dim": "viewBox 428 365 1051 383",
+  "kb": "1.4"
+ },
+ {
+  "rel": "assets/viva/paleta.webp",
+  "dim": "1910x1098 alpha",
+  "kb": "8.2"
+ },
+ {
+  "rel": "assets/viva/pattern.svg",
+  "dim": "viewBox 0 0 1938 1143",
+  "kb": "24.2"
+ },
+ {
+  "rel": "assets/viva/pattern.webp",
+  "dim": "1600x944 alpha",
+  "kb": "100.0"
+ },
+ {
+  "rel": "assets/viva/simbolo-azul.webp",
+  "dim": "354x382 alpha",
+  "kb": "2.0"
+ },
+ {
+  "rel": "assets/viva/simbolo-cinza.webp",
+  "dim": "354x382 alpha",
+  "kb": "2.1"
+ },
+ {
+  "rel": "assets/viva/simbolo-vermelho.webp",
+  "dim": "354x382 alpha",
+  "kb": "2.0"
+ },
+ {
+  "rel": "assets/viva/simbolo.svg",
+  "dim": "viewBox 777 366 354 382",
+  "kb": "0.7"
+ }
+]

@@ -1,0 +1,103 @@
+/* =============================================================
+   TOKENS — Proposta Pixel Rain Studio x VIVA · Lançamento 2027
+   NÃO EDITAR por seção. Cores só por var(--…), nunca hex fora daqui.
+   Caminhos de assets são relativos à raiz do dist (assets/…).
+   ============================================================= */
+@font-face { font-family: "Rizoma"; src: url("assets/fonts/rizoma-light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Rizoma"; src: url("assets/fonts/rizoma-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Rizoma"; src: url("assets/fonts/rizoma-medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+:root {
+  /* ---- Pixel Rain (claro) */
+  --pr-bg: #f8f6f2;
+  --pr-bg-alt: #f1eee6;
+  --pr-ink: #201f1b;
+  --pr-ink-2: #6f6a61;      /* 4.98:1 sobre --pr-bg, 4.63:1 sobre --pr-bg-alt */
+  --pr-ink-3: #a49e91;      /* 2.47:1 — SÓ decorativo (nunca texto corrido) */
+  --pr-line: #dedacf;
+
+  /* ---- VIVA (oficial: paleta de cores VIVA.png) */
+  --viva-campo: #EDEDED;    /* Campo Aberto */
+  --viva-motriz: #EE2629;   /* Força Motriz (vermelho) */
+  --viva-navy: #000541;     /* Ponto de Norte (azul-marinho) */
+  --viva-solo: #1A1A1A;     /* Solo Firme */
+  /* degradê oficial (amostrado de assets/viva/degrade.webp): azul-marinho -> vinho -> vermelho; laranja e branco-gelo embaixo */
+  --viva-grad-navy: #061763;
+  --viva-grad-red: #F02429;
+  --viva-grad-orange: #FC5734;
+  --viva-grad-light: #E9E8ED;
+  --viva-glow: #1D3A9E;     /* azul de luz atmosférica (navy do degradê, clareado) — só em dark, só como luz */
+  --viva-gradient: linear-gradient(135deg, var(--viva-grad-navy) 0%, var(--viva-grad-red) 100%);
+  --viva-gradient-glow: radial-gradient(60% 60% at 20% 20%, var(--viva-glow) 0%, transparent 70%),
+                        radial-gradient(55% 55% at 85% 25%, var(--viva-grad-red) 0%, transparent 70%);
+
+  /* ---- Semânticos (padrão = light/Pixel Rain). Trocam por [data-theme] */
+  --c-bg: var(--pr-bg);
+  --c-bg-alt: var(--pr-bg-alt);
+  --c-ink: var(--pr-ink);
+  --c-ink-2: var(--pr-ink-2);
+  --c-ink-3: var(--pr-ink-3);
+  --c-line: var(--pr-line);
+  --c-line-strong: var(--pr-ink);
+  --c-accent: var(--viva-motriz);   /* preenchimento, linhas, texto GRANDE (>=24px): 3.93:1 */
+  --c-accent-text: #C81E21;         /* texto pequeno em light: 5.31:1 */
+  --c-btn-bg: var(--pr-ink);
+  --c-btn-ink: var(--pr-bg);
+  --c-btn-accent: #D01F22;          /* fundo de botão vermelho; texto branco 5.38:1 */
+  --c-focus: #C81E21;
+  --c-overlay: rgba(32, 31, 27, .06);
+
+  /* ---- Tipografia (2 famílias) */
+  --font-display: "Rizoma", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", "Segoe UI", Arial, sans-serif;
+
+  --fs-eyebrow: clamp(.6875rem, .66rem + .12vw, .75rem);       /* 11–12px, caixa alta */
+  --fs-small: clamp(.8125rem, .79rem + .1vw, .875rem);          /* 13–14px */
+  --fs-body: clamp(1rem, .96rem + .18vw, 1.125rem);             /* 16–18px */
+  --fs-lede: clamp(1.1875rem, 1.05rem + .55vw, 1.5rem);         /* 19–24px */
+  --fs-h2: clamp(1.875rem, 1.2rem + 3vw, 3.75rem);              /* 30–60px */
+  --fs-h1: clamp(2.5rem, 1.4rem + 5vw, 5.25rem);                /* 40–84px */
+  --fs-display: clamp(3rem, 1.2rem + 8vw, 8rem);                /* 48–128px */
+
+  /* ---- Espaço */
+  --sp-1: .25rem;
+  --sp-2: .5rem;
+  --sp-3: .75rem;
+  --sp-4: clamp(1rem, .9rem + .5vw, 1.5rem);
+  --sp-5: clamp(1.5rem, 1.2rem + 1.4vw, 2.5rem);
+  --sp-6: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  --sp-7: clamp(3.5rem, 2.4rem + 5vw, 7rem);
+  --sp-8: clamp(5.5rem, 3.5rem + 9vw, 11rem);
+
+  --maxw: 1240px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --sec-py: clamp(80px, 4.5rem + 5vw, 136px);   /* padding vertical padrão das seções (>= header) */
+  --header-h: 60px;
+
+  --r-1: 4px;
+  --r-2: 10px;
+  --ease-out: cubic-bezier(.22, .8, .24, 1);
+  --dur-1: .25s;
+  --dur-2: .6s;
+  --dur-3: .9s;
+}
+@media (min-width: 1024px) { :root { --header-h: 68px; } }
+
+/* Tema dark = universo VIVA */
+[data-theme="dark"] {
+  --c-bg: var(--viva-navy);
+  --c-bg-alt: #060a52;
+  --c-ink: var(--viva-campo);
+  --c-ink-2: #B8BAD0;       /* 9.99:1 sobre --viva-navy */
+  --c-ink-3: #8A8FB8;       /* 6.10:1 */
+  --c-line: rgba(237, 237, 237, .18);
+  --c-line-strong: var(--viva-campo);
+  --c-accent: var(--viva-motriz);   /* 4.50:1 sobre navy */
+  --c-accent-text: #FF5A5D;         /* 6.26:1 */
+  --c-btn-bg: var(--viva-campo);
+  --c-btn-ink: var(--viva-navy);
+  --c-btn-accent: #D01F22;
+  --c-focus: #FFFFFF;
+  --c-overlay: rgba(237, 237, 237, .06);
+}

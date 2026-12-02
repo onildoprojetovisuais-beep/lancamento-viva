@@ -1,0 +1,69 @@
+/* s08 · Encerramento — universo VIVA em eco com o hero + assinatura Pixel Rain */
+#s08 { padding-block: calc(var(--header-h) + var(--sp-5)) var(--sp-6); min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+@media (min-width: 640px) { #s08 { padding-block: calc(var(--header-h) + var(--sp-6)) var(--sp-7); } }
+
+/* atmosfera contida */
+#s08 .s08-atmos { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+#s08 .s08-atmos__glow {
+  position: absolute; left: 50%; bottom: -8%; width: max(140%, 1400px); max-width: none; height: auto; transform: translateX(-50%);
+  opacity: .32;
+  -webkit-mask-image: radial-gradient(60% 55% at 50% 100%, black 0%, transparent 72%);
+          mask-image: radial-gradient(60% 55% at 50% 100%, black 0%, transparent 72%);
+}
+#s08 .s08-atmos__sym { position: absolute; right: -14%; top: 8%; width: min(78vw, 560px); height: auto; opacity: .05; }
+@media (min-width: 1024px) { #s08 .s08-atmos__sym { right: 2%; top: 6%; width: 520px; } }
+
+/* grade */
+#s08 .s08-grid { display: grid; gap: var(--sp-5); }
+#s08 .s08-head { display: grid; gap: var(--sp-3); }
+#s08 .s08-title { font-size: clamp(1.875rem, 1.3rem + 2.9vw, 4.5rem); line-height: 1.04; max-width: 17ch; }
+#s08 .s08-body { display: grid; gap: var(--sp-3); align-content: start; }
+#s08 .s08-p { font-size: clamp(.9375rem, .9rem + .2vw, 1.0625rem); line-height: 1.55; max-width: 52ch; }
+#s08 .s08-close { margin-top: var(--sp-2); max-width: 30ch; font-size: clamp(1.0625rem, 1rem + .5vw, 1.375rem); }
+#s08 .s08-close strong { font-weight: 400; }
+
+/* CTA único */
+#s08 .s08-cta { margin-top: var(--sp-3); display: grid; gap: var(--sp-3); justify-items: start; }
+#s08 .s08-btn { min-height: 56px; padding-inline: 1.75rem; font-size: var(--fs-body); gap: .9em; }
+@media (max-width: 400px) { #s08 .s08-btn { padding-inline: 1.1rem; letter-spacing: .06em; white-space: nowrap; font-size: .9rem; } }
+#s08 .s08-btn:hover { background: var(--c-btn-accent); color: white; }
+#s08 .s08-ph { max-width: 40ch; }
+#s08 .s08-ph__tag {
+  display: inline-block; padding: .55em .9em; border: 1px dashed var(--c-line-strong);
+  font-size: var(--fs-eyebrow); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; line-height: 1.5; color: var(--c-ink-2);
+}
+#s08 .s08-btn[aria-disabled="true"] { opacity: .85; }
+
+/* assinatura */
+#s08 .s08-sign { display: grid; gap: var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--c-line); }
+#s08 .s08-sign__logo { width: clamp(120px, 30vw, 168px); height: auto; opacity: .9; }
+#s08 .s08-sign__who { display: grid; gap: .1rem; }
+#s08 .s08-sign__who p { margin: 0; }
+#s08 .s08-sign__name { font-family: var(--font-display); font-weight: 300; font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); line-height: 1.1; letter-spacing: -.01em; color: var(--c-ink); }
+#s08 .s08-sign__role { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-body); color: var(--c-ink); }
+#s08 .s08-sign__studio { font-size: var(--fs-eyebrow); font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--c-ink-2); margin-top: .35rem !important; }
+
+/* telas curtas: compacta para o CTA caber na primeira dobra */
+@media (max-height: 700px) and (max-width: 639px) {
+  #s08 { padding-top: calc(var(--header-h) + var(--sp-3)); }
+  #s08 .s08-grid { gap: var(--sp-4); }
+  #s08 .s08-head .sec__num { display: none; }
+  #s08 .s08-title { font-size: 1.625rem; max-width: none; }
+  #s08 .s08-close { font-size: 1rem; margin-top: 0; max-width: none; }
+  #s08 .s08-btn { min-height: 52px; padding-inline: 1.25rem; letter-spacing: .04em; white-space: nowrap; }
+  #s08 .s08-ph__tag { padding: .4em .7em; line-height: 1.4; }
+  #s08 .s08-cta { margin-top: var(--sp-2); gap: var(--sp-2); }
+  #s08 .s08-p { font-size: .875rem; line-height: 1.45; }
+  #s08 .s08-body { gap: var(--sp-2); }
+}
+
+@media (min-width: 1024px) {
+  #s08 .s08-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: var(--sp-7); row-gap: var(--sp-6); align-items: start; }
+  #s08 .s08-body { padding-top: calc(var(--fs-small) * 2.2); }
+  #s08 .s08-sign { grid-column: 1 / -1; grid-template-columns: auto 1fr; align-items: end; column-gap: var(--sp-6); }
+  #s08 .s08-sign__who { justify-self: end; text-align: right; }
+}
+@media (max-height: 760px) and (min-width: 1024px) {
+  #s08 { padding-block: calc(var(--header-h) + var(--sp-4)) var(--sp-5); }
+  #s08 .s08-grid { row-gap: var(--sp-5); }
+}
